@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 
 const whatsapp = "https://wa.me/212673785934";
