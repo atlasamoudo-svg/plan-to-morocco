@@ -4,173 +4,153 @@ const categories = [
   {
     name: "Atlas Mountains",
     slug: "atlas-mountains",
-    subtitle: "Nature & Adventure",
     description:
-      "Explore the High Atlas Mountains, traditional Berber villages, scenic valleys and unforgettable mountain adventures.",
+      "Hiking, Berber villages, mountain valleys and unforgettable adventures in the High Atlas.",
     image:
       "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=1200",
   },
   {
     name: "Sahara Desert",
     slug: "sahara-desert",
-    subtitle: "Desert Experiences",
     description:
-      "Discover the magic of the Sahara, ride camels across golden dunes and enjoy unforgettable desert nights.",
+      "Explore golden dunes, camel rides, desert camps and magical nights under the stars.",
     image:
       "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200",
   },
   {
     name: "Marrakech Day Trips",
     slug: "marrakech-day-trips",
-    subtitle: "Explore Morocco",
     description:
-      "Discover beautiful destinations including Ourika Valley, Essaouira, Ouzoud Waterfalls and more.",
+      "Discover Ourika Valley, Essaouira, Ouzoud Waterfalls and Morocco's beautiful landscapes.",
     image:
       "https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=1200",
   },
 ];
 
+const faqs = [
+  {
+    q: "Are your tours private?",
+    a: "Yes. We organize private experiences. You can enjoy your journey with your own travel companions.",
+  },
+  {
+    q: "Where do your tours start?",
+    a: "Most of our excursions start from Marrakech. Pickup arrangements depend on your selected tour.",
+  },
+  {
+    q: "Can I customize my trip?",
+    a: "Yes. Contact us to discuss your preferred destinations, travel dates and activities.",
+  },
+  {
+    q: "How can I book a tour?",
+    a: "You can contact us directly through WhatsApp or email to check availability and arrange your booking.",
+  },
+  {
+    q: "Are prices fixed?",
+    a: "Prices depend on the tour, season and number of participants. Contact us for a personalized quotation.",
+  },
+  {
+    q: "What happens if the weather changes?",
+    a: "Mountain and outdoor itineraries may be adjusted depending on weather and safety conditions.",
+  },
+];
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-stone-800">
+    <main className="min-h-screen bg-stone-50 text-stone-800">
 
-      {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <Link href="/" className="text-2xl font-bold tracking-tight text-amber-800">
+      {/* HEADER */}
+      <header className="border-b bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <Link href="/" className="text-2xl font-bold text-amber-800">
             Plan to Morocco
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
-            <Link href="/" className="hover:text-amber-700">Home</Link>
-            <Link href="/categories/atlas-mountains" className="hover:text-amber-700">Atlas Mountains</Link>
-            <Link href="/categories/sahara-desert" className="hover:text-amber-700">Sahara Desert</Link>
-            <Link href="/categories/marrakech-day-trips" className="hover:text-amber-700">Day Trips</Link>
-            <Link href="#contact" className="hover:text-amber-700">Contact</Link>
+          <nav className="hidden gap-7 text-sm font-medium md:flex">
+            <Link href="/">Home</Link>
+            <Link href="#destinations">Destinations</Link>
+            <Link href="#reviews">Reviews</Link>
+            <Link href="#faq">FAQ</Link>
+            <Link href="#contact">Contact</Link>
           </nav>
 
-          <Link
-            href="#tours"
-            className="rounded-full bg-amber-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-800"
+          <a
+            href="https://wa.me/212673785934"
+            className="rounded-full bg-amber-700 px-5 py-3 text-sm font-semibold text-white hover:bg-amber-800"
           >
-            Explore Tours
-          </Link>
+            Book Now
+          </a>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative flex min-h-[540px] items-center justify-center overflow-hidden bg-stone-900 text-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* HERO */}
+      <section className="relative flex min-h-[480px] items-center justify-center overflow-hidden text-center text-white">
         <img
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=2000"
-          alt="Morocco Atlas Mountains"
-          className="absolute inset-0 h-full w-full object-cover opacity-60"
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800"
+          alt="Mountain landscape"
+          className="absolute inset-0 h-full w-full object-cover"
         />
+        <div className="absolute inset-0 bg-black/50" />
 
-        <div className="absolute inset-0 bg-black/35" />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-white">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">
-            Discover the Beauty of Morocco
+        <div className="relative z-10 max-w-3xl px-6 py-24">
+          <p className="mb-5 text-sm font-bold uppercase tracking-[4px] text-amber-300">
+            Discover Morocco
           </p>
 
           <h1 className="text-4xl font-bold leading-tight md:text-6xl">
-            Your Journey,
-            <br />
-            Your Morocco
+            Explore Morocco Your Way
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/90 md:text-lg">
-            Experience unforgettable private tours, Atlas Mountain adventures,
-            Sahara Desert journeys and authentic Moroccan culture.
+          <p className="mt-6 text-lg leading-8 text-white/90">
+            Private tours, Atlas Mountain adventures and unforgettable
+            Sahara Desert experiences.
           </p>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <Link
-              href="#tours"
-              className="rounded-full bg-amber-600 px-8 py-4 font-semibold text-white transition hover:bg-amber-700"
-            >
-              Discover Our Tours
-            </Link>
-
-            <Link
-              href="#contact"
-              className="rounded-full border border-white px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-stone-900"
-            >
-              Contact Us
-            </Link>
-          </div>
+          <Link
+            href="#destinations"
+            className="mt-8 inline-block rounded-full bg-amber-600 px-8 py-4 font-bold hover:bg-amber-700"
+          >
+            Discover Our Tours
+          </Link>
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="mx-auto max-w-4xl px-6 py-20 text-center">
-        <p className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-700">
-          Welcome to Plan to Morocco
-        </p>
-
-        <h2 className="text-3xl font-bold md:text-4xl">
-          Discover Morocco Your Way
-        </h2>
-
-        <p className="mt-6 leading-8 text-stone-600">
-          From the spectacular Atlas Mountains to the golden Sahara Desert,
-          discover Morocco through carefully planned private journeys and
-          authentic local experiences.
-        </p>
-      </section>
-
-      {/* Categories */}
-      <section id="tours" className="mx-auto max-w-7xl px-5 pb-24">
+      {/* DESTINATIONS */}
+      <section id="destinations" className="mx-auto max-w-7xl px-6 py-20">
         <div className="mb-12 text-center">
-          <p className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-700">
-            Explore Our Destinations
+          <p className="font-semibold uppercase tracking-widest text-amber-700">
+            Explore Morocco
           </p>
-
-          <h2 className="text-3xl font-bold md:text-4xl">
-            Choose Your Adventure
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+            Our Destinations
           </h2>
-
           <p className="mt-4 text-stone-600">
-            Find the perfect experience for your Moroccan journey.
+            Choose your next Moroccan adventure.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => (
+        <div className="grid gap-8 md:grid-cols-3">
+          {categories.map((c) => (
             <article
-              key={category.slug}
-              className="group overflow-hidden rounded-3xl bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
+              key={c.slug}
+              className="overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="relative h-72 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={category.image}
-                  alt={category.name}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
+              <img
+                src={c.image}
+                alt={c.name}
+                className="h-64 w-full object-cover"
+              />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-
-                <span className="absolute bottom-5 left-5 rounded-full bg-white/20 px-4 py-2 text-xs font-semibold text-white backdrop-blur">
-                  {category.subtitle}
-                </span>
-              </div>
-
-              <div className="p-7">
-                <h3 className="text-2xl font-bold">
-                  {category.name}
-                </h3>
-
-                <p className="mt-4 min-h-24 leading-7 text-stone-600">
-                  {category.description}
+              <div className="p-6">
+                <h3 className="text-xl font-bold">{c.name}</h3>
+                <p className="mt-3 leading-7 text-stone-600">
+                  {c.description}
                 </p>
 
                 <Link
-                  href={`/categories/${category.slug}`}
-                  className="mt-6 inline-flex items-center gap-2 font-bold text-amber-700 transition hover:gap-4 hover:text-amber-900"
+                  href={`/categories/${c.slug}`}
+                  className="mt-5 inline-block rounded-full bg-amber-700 px-6 py-3 font-semibold text-white hover:bg-amber-800"
                 >
-                  Discover More <span>→</span>
+                  Discover More →
                 </Link>
               </div>
             </article>
@@ -178,38 +158,200 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact */}
+      {/* WHY US */}
+      <section className="bg-white px-6 py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 text-center">
+            <h2 className="text-3xl font-bold">Why Choose Us?</h2>
+            <p className="mt-3 text-stone-600">
+              Discover Morocco with authentic local experiences.
+            </p>
+          </div>
+
+          <div className="grid gap-10 text-center sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["✦", "Private Experiences", "Journeys designed around your plans."],
+              ["◆", "Local Knowledge", "Discover Morocco with local insight."],
+              ["♡", "Personal Service", "Friendly support before and during your trip."],
+              ["✓", "Flexible Itineraries", "Travel plans adapted to your preferences."],
+            ].map(([icon, title, desc]) => (
+              <div key={title}>
+                <div className="text-4xl text-amber-700">{icon}</div>
+                <h3 className="mt-4 font-bold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-stone-600">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* REVIEWS */}
+      <section id="reviews" className="px-6 py-20">
+        <div className="mx-auto max-w-5xl text-center">
+          <p className="font-semibold uppercase tracking-widest text-amber-700">
+            Guest Feedback
+          </p>
+          <h2 className="mt-3 text-3xl font-bold">
+            What Our Travelers Say
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-stone-600">
+            Your feedback helps us improve our experiences and welcome
+            more travelers to discover Morocco.
+          </p>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Plan+to+Morocco+Marrakech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl border bg-white p-8 transition hover:shadow-lg"
+            >
+              <div className="text-3xl">📍</div>
+              <h3 className="mt-4 text-xl font-bold">Google Reviews</h3>
+              <p className="mt-3 text-stone-600">
+                Find us on Google Maps and read traveler feedback.
+              </p>
+              <span className="mt-5 inline-block font-bold text-amber-700">
+                View Google Maps →
+              </span>
+            </a>
+
+            <a
+              href="https://www.tripadvisor.com/Search?q=Plan%20to%20Morocco"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl border bg-white p-8 transition hover:shadow-lg"
+            >
+              <div className="text-3xl">🦉</div>
+              <h3 className="mt-4 text-xl font-bold">Tripadvisor</h3>
+              <p className="mt-3 text-stone-600">
+                Discover our travel experiences on Tripadvisor.
+              </p>
+              <span className="mt-5 inline-block font-bold text-amber-700">
+                Find Us →
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="bg-white px-6 py-20">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-10 text-center">
+            <p className="font-semibold uppercase tracking-widest text-amber-700">
+              Need Help?
+            </p>
+            <h2 className="mt-3 text-3xl font-bold">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-xl border border-stone-200 bg-stone-50 p-5"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                  {faq.q}
+                  <span className="text-xl text-amber-700 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 leading-7 text-stone-600">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
       <section id="contact" className="bg-stone-900 px-6 py-20 text-center text-white">
-        <p className="mb-4 text-sm font-bold uppercase tracking-widest text-amber-400">
-          Start Your Journey
-        </p>
-
         <h2 className="text-3xl font-bold md:text-4xl">
-          Ready to Discover Morocco?
+          Let's Plan Your Morocco Adventure
         </h2>
-
-        <p className="mx-auto mt-5 max-w-xl leading-8 text-stone-300">
-          Let us help you plan an unforgettable Moroccan experience.
-          Get in touch and start planning your next adventure.
+        <p className="mx-auto mt-5 max-w-xl leading-7 text-stone-300">
+          Have questions or want a personalized tour?
+          Contact us and let's make your journey unforgettable.
         </p>
 
         <a
           href="https://wa.me/212673785934"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-block rounded-full bg-amber-600 px-9 py-4 font-bold text-white transition hover:bg-amber-700"
+          className="mt-8 inline-block rounded-full bg-amber-600 px-9 py-4 font-bold hover:bg-amber-700"
         >
-          Contact Us on WhatsApp
+          WhatsApp Us
         </a>
+
+        <p className="mt-5 text-stone-300">
+          Email: info@plantomorocco.com
+        </p>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black px-6 py-8 text-center text-sm text-stone-400">
-        <p className="text-lg font-bold text-white">Plan to Morocco</p>
+      {/* FOOTER */}
+      <footer className="bg-black px-6 py-12 text-center text-stone-400">
+        <h2 className="text-2xl font-bold text-white">
+          Plan to Morocco
+        </h2>
+
         <p className="mt-3">
-          Private Tours · Atlas Mountains · Sahara Desert · Morocco
+          Private Tours · Atlas Mountains · Sahara Desert
         </p>
-        <p className="mt-5">
+
+        <div className="mt-7 flex flex-wrap justify-center gap-6 text-sm">
+          <Link href="/">Home</Link>
+          <Link href="#destinations">Destinations</Link>
+          <Link href="#reviews">Reviews</Link>
+          <Link href="#faq">FAQ</Link>
+          <Link href="#contact">Contact</Link>
+        </div>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-5">
+          <a
+            href="https://www.instagram.com/atlas_mountains_visit/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            Facebook
+          </a>
+          <a
+            href="https://www.tiktok.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            TikTok
+          </a>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Plan+to+Morocco+Marrakech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            Google Maps
+          </a>
+          <a
+            href="https://www.tripadvisor.com/Search?q=Plan%20to%20Morocco"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            Tripadvisor
+          </a>
+        </div>
+
+        <p className="mt-9 border-t border-stone-800 pt-6 text-xs">
           © {new Date().getFullYear()} Plan to Morocco. All rights reserved.
         </p>
       </footer>
