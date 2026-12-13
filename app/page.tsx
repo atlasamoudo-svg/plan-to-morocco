@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const whatsapp = "https://wa.me/212673785934";
+const videoId = "Z2bla84WBSw";
 
 const tours = [
   {
@@ -129,8 +130,41 @@ function TikTokIcon() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+  const videoRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVideoReady(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const enableSound = () => {
+    const iframe = videoRef.current;
+    if (!iframe?.contentWindow) return;
+
+    iframe.contentWindow.postMessage(
+      JSON.stringify({
+        event: "command",
+        func: "unMute",
+        args: [],
+      }),
+      "*"
+    );
+
+    iframe.contentWindow.postMessage(
+      JSON.stringify({
+        event: "command",
+        func: "playVideo",
+        args: [],
+      }),
+      "*"
+    );
+
+    setSoundOn(true);
+  };
 
   const navigation = [
     ["Home", "/"],
@@ -175,13 +209,18 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <iframe
-          className="hero-video"
-          src="https://www.youtube.com/embed/Z2bla84WBSw?autoplay=1&mute=1&loop=1&playlist=Z2bla84WBSw&start=30&end=70&controls=0&rel=0&playsinline=1"
-          title="Discover Morocco"
-          allow="autoplay; encrypted-media; picture-in-picture"
-        />
+        {videoReady && (
+          <iframe
+            ref={videoRef}
+            className="hero-video"
+            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&start=30&end=70&controls=0&rel=0&playsinline=1&enablejsapi=1`}
+            title="Discover Morocco"
+            allow="autoplay; encrypted-media; picture-in-picture"
+          />
+        )}
+
         <div className="hero-overlay" />
+
         <div className="hero-content">
           <p className="eyebrow">WELCOME TO MOROCCO</p>
           <h1>Discover the Beauty of Morocco</h1>
@@ -193,6 +232,16 @@ export default function Home() {
             <WhatsAppIcon />
             ASK HASSAN
           </a>
+
+          <button
+            type="button"
+            className="sound-button"
+            onClick={enableSound}
+            disabled={!videoReady || soundOn}
+          >
+            <span className="sound-icon">{soundOn ? "🔊" : "🔈"}</span>
+            {soundOn ? "SOUND ON" : "CLICK HERE TO ENABLE SOUND"}
+          </button>
         </div>
       </section>
 
@@ -216,7 +265,7 @@ export default function Home() {
           {tours.map((tour) => (
             <Link href={tour.href} className="tour-card" key={tour.title}>
               <div className="tour-image">
-                <img src={tour.image} alt={tour.title} />
+                <img src={tour.image} alt={tour.title} loading="lazy" decoding="async" />
               </div>
               <div className="tour-info">
                 <h3>{tour.title}</h3>
@@ -241,6 +290,8 @@ export default function Home() {
         <img
           src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=1000"
           alt="Morocco mountain landscape"
+          loading="lazy"
+          decoding="async"
         />
       </section>
 
@@ -299,9 +350,9 @@ export default function Home() {
           <h2>Our Gallery</h2>
         </div>
         <div className="gallery-grid">
-          <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=700" alt="Marrakech" />
-          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=700" alt="Morocco desert" />
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" alt="Mountains" />
+          <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=700" alt="Marrakech" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=700" alt="Morocco desert" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" alt="Mountains" loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -411,6 +462,11 @@ export default function Home() {
           color: inherit;
         }
 
+        img {
+          display: block;
+          max-width: 100%;
+        }
+
         .header {
           min-height: 82px;
           padding: 14px 5%;
@@ -437,7 +493,6 @@ export default function Home() {
           color: #b67a40;
         }
 
-        /* THREE-LINE MENU BUTTON */
         .menu-button {
           display: flex !important;
           flex-direction: column;
@@ -524,7 +579,7 @@ export default function Home() {
           overflow: hidden;
           padding: 80px 9%;
           color: white;
-          background: #263d30 url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=2000") center/cover;
+          background: #263d30 url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200") center/cover;
         }
 
         .hero-video {
@@ -563,6 +618,32 @@ export default function Home() {
           line-height: 1.8;
           max-width: 570px;
           margin-bottom: 30px;
+        }
+
+        .sound-button {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-top: 22px;
+          padding: 12px 18px;
+          border: 1px solid #ffffffaa;
+          border-radius: 6px;
+          background: #ffffff20;
+          color: white;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          cursor: pointer;
+          backdrop-filter: blur(5px);
+        }
+
+        .sound-button:disabled {
+          opacity: 0.8;
+          cursor: default;
+        }
+
+        .sound-icon {
+          font-size: 21px;
         }
 
         .eyebrow {
@@ -972,4 +1053,4 @@ export default function Home() {
       `}</style>
     </main>
   );
-      }
+}
