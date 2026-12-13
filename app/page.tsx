@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 
 const WHATSAPP = "https://wa.me/212673785934";
 const EMAIL = "info@plantomorocco.com";
+
+const GOOGLE_BUSINESS =
+  "https://maps.app.goo.gl/NQynAcUjAEYVRiCW7?g_st=ac";
+
+const TRIPADVISOR =
+  "https://www.tripadvisor.com/Attraction_Review-g293734-d21510004-Reviews-Https_plantomorocco_com-Marrakech_Marrakech_Safi.html";
 
 const tours = [
   {
@@ -118,17 +124,37 @@ function WhatsAppIcon({ size = 20 }: { size?: number }) {
 
 function InstagramIcon() {
   return (
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="1"
+        fill="currentColor"
+        stroke="none"
+      />
     </svg>
   );
 }
 
 function GoogleIcon() {
   return (
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <path d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.37ZM12 22c2.7 0 4.96-.9 6.62-2.4l-3.24-2.52c-.9.6-2.05.96-3.38.96-2.6 0-4.8-1.76-5.6-4.12H3.05v2.6A10 10 0 0 0 12 22ZM6.4 13.92a6.02 6.02 0 0 1 0-3.84v-2.6H3.05a10 10 0 0 0 0 9.04l3.35-2.6ZM12 5.96c1.47 0 2.8.5 3.84 1.5l2.88-2.88C16.95 2.96 14.7 2 12 2a10 10 0 0 0-8.95 5.48l3.35 2.6C7.2 7.72 9.4 5.96 12 5.96Z" />
     </svg>
   );
@@ -136,7 +162,13 @@ function GoogleIcon() {
 
 function TripadvisorIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <path d="M12 5.1c-3.1 0-5.9.8-8.2 2.2L1 6.4l1.4 3.1A6.3 6.3 0 0 0 12 18.1a6.3 6.3 0 0 0 9.6-8.6L23 6.4l-2.8.9A16.4 16.4 0 0 0 12 5.1Zm-5.7 9.8a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Zm11.4 0a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8ZM6.3 11.5a1.5 1.5 0 1 0 0 .1Zm11.4 0a1.5 1.5 0 1 0 0 .1Z" />
     </svg>
   );
@@ -145,8 +177,24 @@ function TripadvisorIcon() {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const videoRef = useRef<HTMLIFrameElement>(null);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const toggleVideoSound = () => {
+    const nextMuted = !videoMuted;
+    setVideoMuted(nextMuted);
+
+    videoRef.current?.contentWindow?.postMessage(
+      JSON.stringify({
+        event: "command",
+        func: nextMuted ? "mute" : "unMute",
+        args: [],
+      }),
+      "https://www.youtube.com"
+    );
+  };
 
   return (
     <main>
@@ -154,7 +202,9 @@ export default function Home() {
         <div className="header-inner">
           <Link href="/" className="logo" onClick={closeMenu}>
             <span className="logo-main">PLAN TO MOROCCO</span>
-            <span className="logo-sub">DISCOVER · EXPLORE · EXPERIENCE</span>
+            <span className="logo-sub">
+              DISCOVER · EXPLORE · EXPERIENCE
+            </span>
           </Link>
 
           <button
@@ -178,7 +228,12 @@ export default function Home() {
             <Link href="/contact" onClick={closeMenu}>Contact</Link>
           </nav>
 
-          <a className="ask-button" href={WHATSAPP} target="_blank" rel="noreferrer">
+          <a
+            className="ask-button"
+            href={WHATSAPP}
+            target="_blank"
+            rel="noreferrer"
+          >
             <WhatsAppIcon />
             <span>ASK HASSAN</span>
           </a>
@@ -188,28 +243,55 @@ export default function Home() {
       <section className="hero">
         <div className="hero-video">
           <iframe
-            src="https://www.youtube.com/embed/Z2bla84WBSw?autoplay=1&mute=1&loop=1&playlist=Z2bla84WBSw&start=30&end=70&controls=0&rel=0&playsinline=1"
+            ref={videoRef}
+            src="https://www.youtube.com/embed/Z2bla84WBSw?autoplay=1&mute=1&loop=1&playlist=Z2bla84WBSw&start=0&end=50&controls=0&rel=0&playsinline=1&enablejsapi=1"
             title="Discover Morocco with Plan to Morocco"
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
+
         <div className="hero-overlay" />
+
         <div className="hero-content">
           <p className="eyebrow">WELCOME TO MOROCCO</p>
-          <h1>Discover Morocco<br />Beyond the Ordinary</h1>
+          <h1>
+            Discover Morocco
+            <br />
+            Beyond the Ordinary
+          </h1>
           <p className="hero-description">
             Explore the Atlas Mountains, the Sahara Desert and the unforgettable
             places that make Morocco unique.
           </p>
           <div className="hero-actions">
-            <Link href="/tours" className="primary-button">EXPLORE OUR TOURS</Link>
-            <a href={WHATSAPP} className="outline-button" target="_blank" rel="noreferrer">
+            <Link href="/tours" className="primary-button">
+              EXPLORE OUR TOURS
+            </Link>
+            <a
+              href={WHATSAPP}
+              className="outline-button"
+              target="_blank"
+              rel="noreferrer"
+            >
               PLAN YOUR TRIP
             </a>
           </div>
         </div>
-        <div className="hero-bottom">YOUR MOROCCO EXPERIENCE STARTS HERE</div>
+
+        <div className="hero-video-controls">
+          <button
+            type="button"
+            onClick={toggleVideoSound}
+            aria-label={videoMuted ? "Turn sound on" : "Mute video"}
+          >
+            {videoMuted ? "🔇 SOUND OFF" : "🔊 SOUND ON"}
+          </button>
+        </div>
+
+        <div className="hero-bottom">
+          YOUR MOROCCO EXPERIENCE STARTS HERE
+        </div>
       </section>
 
       <section className="intro section-pad">
@@ -239,7 +321,9 @@ export default function Home() {
               <div className="tour-card-content">
                 <h3>{tour.title}</h3>
                 <p>{tour.description}</p>
-                <span className="discover-link">DISCOVER MORE <span>→</span></span>
+                <span className="discover-link">
+                  DISCOVER MORE <span>→</span>
+                </span>
               </div>
             </Link>
           ))}
@@ -265,7 +349,9 @@ export default function Home() {
             Whether you dream of mountain adventures, desert landscapes or
             day trips from Marrakech, we are here to help you plan your journey.
           </p>
-          <Link href="/about-us" className="text-link">MORE ABOUT US →</Link>
+          <Link href="/about-us" className="text-link">
+            MORE ABOUT US →
+          </Link>
         </div>
       </section>
 
@@ -293,16 +379,34 @@ export default function Home() {
         </div>
         <div className="destination-grid">
           <div className="destination-card destination-large">
-            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" alt="Atlas Mountains" />
-            <div><span>01</span><h3>Atlas Mountains</h3></div>
+            <img
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+              alt="Atlas Mountains"
+            />
+            <div>
+              <span>01</span>
+              <h3>Atlas Mountains</h3>
+            </div>
           </div>
           <div className="destination-card">
-            <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85" alt="Sahara Desert" />
-            <div><span>02</span><h3>Sahara Desert</h3></div>
+            <img
+              src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85"
+              alt="Sahara Desert"
+            />
+            <div>
+              <span>02</span>
+              <h3>Sahara Desert</h3>
+            </div>
           </div>
           <div className="destination-card">
-            <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1000&q=85" alt="Marrakech" />
-            <div><span>03</span><h3>Marrakech</h3></div>
+            <img
+              src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1000&q=85"
+              alt="Marrakech"
+            />
+            <div>
+              <span>03</span>
+              <h3>Marrakech</h3>
+            </div>
           </div>
         </div>
       </section>
@@ -313,10 +417,28 @@ export default function Home() {
           <h2>Travel Made Meaningful</h2>
         </div>
         <div className="why-grid">
-          <div><span>01</span><h3>Local Knowledge</h3><p>Discover places and experiences with local insight.</p></div>
-          <div><span>02</span><h3>Personal Planning</h3><p>Discuss your travel interests and plan your journey.</p></div>
-          <div><span>03</span><h3>Flexible Experiences</h3><p>Explore experiences that can suit your travel plans.</p></div>
-          <div><span>04</span><h3>Personal Support</h3><p>Get in touch with us when you need help organizing your trip.</p></div>
+          <div>
+            <span>01</span>
+            <h3>Local Knowledge</h3>
+            <p>Discover places and experiences with local insight.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3>Personal Planning</h3>
+            <p>Discuss your travel interests and plan your journey.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3>Flexible Experiences</h3>
+            <p>Explore experiences that can suit your travel plans.</p>
+          </div>
+          <div>
+            <span>04</span>
+            <h3>Personal Support</h3>
+            <p>
+              Get in touch with us when you need help organizing your trip.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -326,10 +448,22 @@ export default function Home() {
           <h2>Explore the Beauty of Morocco</h2>
         </div>
         <div className="gallery-grid">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Mountain landscape" />
-          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85" alt="Desert landscape" />
-          <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=900&q=85" alt="Moroccan architecture" />
-          <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85" alt="Marrakech streets" />
+          <img
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"
+            alt="Mountain landscape"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85"
+            alt="Desert landscape"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=900&q=85"
+            alt="Moroccan architecture"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85"
+            alt="Marrakech streets"
+          />
         </div>
       </section>
 
@@ -341,22 +475,34 @@ export default function Home() {
             Find answers to common questions about our tours, planning and
             travelling in Morocco. If you need more information, contact us.
           </p>
-          <a href={WHATSAPP} className="faq-contact" target="_blank" rel="noreferrer">
+          <a
+            href={WHATSAPP}
+            className="faq-contact"
+            target="_blank"
+            rel="noreferrer"
+          >
             ASK US A QUESTION →
           </a>
         </div>
 
         <div className="faq-list">
           {faqs.map((faq, index) => (
-            <div className={`faq-item ${openFaq === index ? "active" : ""}`} key={faq.question}>
+            <div
+              className={`faq-item ${openFaq === index ? "active" : ""}`}
+              key={faq.question}
+            >
               <button
                 className="faq-question"
                 type="button"
                 aria-expanded={openFaq === index}
-                onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                onClick={() =>
+                  setOpenFaq(openFaq === index ? null : index)
+                }
               >
                 <span>{faq.question}</span>
-                <span className="faq-plus">{openFaq === index ? "−" : "+"}</span>
+                <span className="faq-plus">
+                  {openFaq === index ? "−" : "+"}
+                </span>
               </button>
               {openFaq === index && (
                 <div className="faq-answer">
@@ -374,7 +520,12 @@ export default function Home() {
           <h2>Your Moroccan Adventure Starts Here</h2>
           <p>Tell us what you would love to discover in Morocco.</p>
         </div>
-        <a href={WHATSAPP} className="banner-button" target="_blank" rel="noreferrer">
+        <a
+          href={WHATSAPP}
+          className="banner-button"
+          target="_blank"
+          rel="noreferrer"
+        >
           <WhatsAppIcon /> ASK HASSAN
         </a>
       </section>
@@ -382,7 +533,9 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-main">
           <div className="footer-brand">
-            <Link href="/" className="footer-logo">PLAN TO MOROCCO</Link>
+            <Link href="/" className="footer-logo">
+              PLAN TO MOROCCO
+            </Link>
             <p>
               Discover Morocco through unforgettable journeys, local
               experiences and beautiful landscapes.
@@ -408,24 +561,62 @@ export default function Home() {
 
           <div className="footer-column footer-contact">
             <h3>GET IN TOUCH</h3>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp: +212 673-785934</a>
+            <a href={WHATSAPP} target="_blank" rel="noreferrer">
+              WhatsApp: +212 673-785934
+            </a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <span>Marrakech, Morocco</span>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Plan to Morocco. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Plan to Morocco. All rights reserved.
+          </p>
           <div className="social-links">
-            <a href="https://www.instagram.com/atlas_mountains_visit/" target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon /></a>
-            <a href="https://maps.app.goo.gl/NQynAcUjAEVYRiCW7?g_st=ac" target="_blank" rel="noreferrer" aria-label="Google Business"><GoogleIcon /></a>
-            <a href="https://www.tripadvisor.com/Attraction_Review-g293734-d21510004-Reviews-Https_plantomorocco_com-Marrakech_Marrakech_Safi.html" target="_blank" rel="noreferrer" aria-label="Tripadvisor"><TripadvisorIcon /></a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WhatsAppIcon /></a>
+            <a
+              href="https://www.instagram.com/atlas_mountains_visit/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
+              <InstagramIcon />
+            </a>
+            <a
+              href={GOOGLE_BUSINESS}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Google Business"
+            >
+              <GoogleIcon />
+            </a>
+            <a
+              href={TRIPADVISOR}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Tripadvisor"
+            >
+              <TripadvisorIcon />
+            </a>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+            >
+              <WhatsAppIcon />
+            </a>
           </div>
         </div>
       </footer>
 
-      <a className="floating-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+      <a
+        className="floating-whatsapp"
+        href={WHATSAPP}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat on WhatsApp"
+      >
         <WhatsAppIcon size={27} />
       </a>
 
@@ -460,9 +651,21 @@ export default function Home() {
           margin: 0 0 17px;
         }
         h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
-        h2 { color: var(--green); font-size: clamp(32px, 4vw, 48px); line-height: 1.2; margin: 0 0 20px; }
-        .section-heading { text-align: center; max-width: 720px; margin: 0 auto 48px; }
-        .section-heading > p:last-child, .section-lead { color: var(--muted); line-height: 1.8; }
+        h2 {
+          color: var(--green);
+          font-size: clamp(32px, 4vw, 48px);
+          line-height: 1.2;
+          margin: 0 0 20px;
+        }
+        .section-heading {
+          text-align: center;
+          max-width: 720px;
+          margin: 0 auto 48px;
+        }
+        .section-heading > p:last-child, .section-lead {
+          color: var(--muted);
+          line-height: 1.8;
+        }
 
         .site-header {
           position: relative;
@@ -594,8 +797,18 @@ export default function Home() {
           font-weight: 500;
           margin: 0 0 23px;
         }
-        .hero-description { max-width: 570px; color: rgba(255,255,255,.88); line-height: 1.8; font-size: 16px; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+        .hero-description {
+          max-width: 570px;
+          color: rgba(255,255,255,.88);
+          line-height: 1.8;
+          font-size: 16px;
+        }
+        .hero-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 13px;
+          margin-top: 34px;
+        }
         .primary-button, .outline-button, .banner-button {
           display: inline-flex;
           align-items: center;
@@ -609,8 +822,30 @@ export default function Home() {
         }
         .primary-button { background: var(--gold); color: white; }
         .primary-button:hover { background: white; color: var(--green); }
-        .outline-button { border: 1px solid rgba(255,255,255,.7); color: white; }
+        .outline-button {
+          border: 1px solid rgba(255,255,255,.7);
+          color: white;
+        }
         .outline-button:hover { background: white; color: var(--green); }
+
+        .hero-video-controls {
+          position: absolute;
+          z-index: 5;
+          bottom: 65px;
+          left: 6%;
+        }
+        .hero-video-controls button {
+          background: rgba(24, 62, 50, 0.85);
+          color: white;
+          border: 1px solid rgba(255,255,255,.5);
+          border-radius: 5px;
+          padding: 10px 15px;
+          font-size: 10px;
+          letter-spacing: 1px;
+          cursor: pointer;
+        }
+        .hero-video-controls button:hover { background: var(--gold); }
+
         .hero-bottom {
           position: absolute;
           z-index: 2;
@@ -632,26 +867,74 @@ export default function Home() {
           transition: transform .3s, box-shadow .3s;
           overflow: hidden;
         }
-        .tour-card:hover { transform: translateY(-7px); box-shadow: 0 16px 35px rgba(0,0,0,.1); }
+        .tour-card:hover {
+          transform: translateY(-7px);
+          box-shadow: 0 16px 35px rgba(0,0,0,.1);
+        }
         .tour-image { height: 235px; position: relative; overflow: hidden; }
-        .tour-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+        .tour-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform .5s;
+        }
         .tour-card:hover .tour-image img { transform: scale(1.06); }
         .image-arrow {
-          position: absolute; right: 15px; bottom: 15px;
-          width: 37px; height: 37px; display: grid; place-items: center;
-          background: var(--gold); color: white; border-radius: 50%;
+          position: absolute;
+          right: 15px;
+          bottom: 15px;
+          width: 37px;
+          height: 37px;
+          display: grid;
+          place-items: center;
+          background: var(--gold);
+          color: white;
+          border-radius: 50%;
         }
         .tour-card-content { padding: 24px 21px 26px; }
-        .tour-card h3 { color: var(--green); font-size: 21px; line-height: 1.3; margin: 0 0 12px; }
-        .tour-card p { color: var(--muted); font-size: 13px; line-height: 1.75; min-height: 70px; }
-        .discover-link { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+        .tour-card h3 {
+          color: var(--green);
+          font-size: 21px;
+          line-height: 1.3;
+          margin: 0 0 12px;
+        }
+        .tour-card p {
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 1.75;
+          min-height: 70px;
+        }
+        .discover-link {
+          color: var(--green);
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 1px;
+        }
         .discover-link span { color: var(--gold); margin-left: 7px; }
 
-        .about-section { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+        .about-section {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8%;
+          align-items: center;
+        }
         .about-image { height: 470px; overflow: hidden; }
         .about-image img { width: 100%; height: 100%; object-fit: cover; }
-        .about-content p:not(.eyebrow) { color: var(--muted); line-height: 1.9; font-size: 14px; }
-        .text-link { display: inline-block; margin-top: 18px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1px; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }
+        .about-content p:not(.eyebrow) {
+          color: var(--muted);
+          line-height: 1.9;
+          font-size: 14px;
+        }
+        .text-link {
+          display: inline-block;
+          margin-top: 18px;
+          color: var(--green);
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          border-bottom: 1px solid var(--gold);
+          padding-bottom: 8px;
+        }
 
         .team-section { background: var(--cream); }
         .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -660,48 +943,135 @@ export default function Home() {
         .team-card h3 { color: var(--green); font-size: 22px; }
         .team-card p { color: var(--muted); line-height: 1.7; font-size: 13px; }
 
-        .destination-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+        .destination-grid {
+          display: grid;
+          grid-template-columns: 1.3fr 1fr 1fr;
+          gap: 18px;
+        }
         .destination-card { height: 340px; position: relative; overflow: hidden; }
-        .destination-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+        .destination-card img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform .5s;
+        }
         .destination-card:hover img { transform: scale(1.06); }
-        .destination-card:after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.7)); }
-        .destination-card div { position: absolute; z-index: 1; bottom: 22px; left: 23px; color: white; }
-        .destination-card span { color: var(--gold); font-size: 11px; letter-spacing: 2px; }
-        .destination-card h3 { font-size: 25px; margin: 7px 0 0; color: white; }
+        .destination-card:after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(transparent 40%, rgba(0,0,0,.7));
+        }
+        .destination-card div {
+          position: absolute;
+          z-index: 1;
+          bottom: 22px;
+          left: 23px;
+          color: white;
+        }
+        .destination-card span {
+          color: var(--gold);
+          font-size: 11px;
+          letter-spacing: 2px;
+        }
+        .destination-card h3 {
+          font-size: 25px;
+          margin: 7px 0 0;
+          color: white;
+        }
 
         .why-section { background: var(--green); color: white; }
         .why-section h2 { color: white; }
-        .why-section .section-heading > p:last-child { color: rgba(255,255,255,.7); }
-        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
-        .why-grid > div { border-top: 1px solid rgba(255,255,255,.25); padding-top: 22px; }
+        .why-section .section-heading > p:last-child {
+          color: rgba(255,255,255,.7);
+        }
+        .why-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 30px;
+        }
+        .why-grid > div {
+          border-top: 1px solid rgba(255,255,255,.25);
+          padding-top: 22px;
+        }
         .why-grid span { color: var(--gold); font-size: 12px; }
         .why-grid h3 { color: white; font-size: 21px; }
-        .why-grid p { color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.8; }
+        .why-grid p {
+          color: rgba(255,255,255,.7);
+          font-size: 13px;
+          line-height: 1.8;
+        }
 
         .gallery-section { background: var(--cream); }
-        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
-        .gallery-grid img { width: 100%; height: 250px; object-fit: cover; transition: .3s; }
+        .gallery-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 13px;
+        }
+        .gallery-grid img {
+          width: 100%;
+          height: 250px;
+          object-fit: cover;
+          transition: .3s;
+        }
         .gallery-grid img:hover { transform: translateY(-5px); }
 
-        .faq-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8%; align-items: start; }
+        .faq-section {
+          display: grid;
+          grid-template-columns: .8fr 1.2fr;
+          gap: 8%;
+          align-items: start;
+        }
         .faq-intro { position: sticky; top: 30px; }
-        .faq-intro p:not(.eyebrow) { color: var(--muted); font-size: 14px; line-height: 1.8; }
-        .faq-contact { display: inline-block; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-top: 18px; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }
+        .faq-intro p:not(.eyebrow) {
+          color: var(--muted);
+          font-size: 14px;
+          line-height: 1.8;
+        }
+        .faq-contact {
+          display: inline-block;
+          color: var(--green);
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          margin-top: 18px;
+          border-bottom: 1px solid var(--gold);
+          padding-bottom: 8px;
+        }
         .faq-list { border-top: 1px solid #e5e5e0; }
         .faq-item { border-bottom: 1px solid #e5e5e0; }
         .faq-question {
-          width: 100%; display: flex; justify-content: space-between; align-items: center;
-          gap: 20px; text-align: left; border: 0; background: transparent;
-          padding: 22px 3px; color: var(--green); font-size: 14px;
-          font-weight: 600; cursor: pointer;
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 20px;
+          text-align: left;
+          border: 0;
+          background: transparent;
+          padding: 22px 3px;
+          color: var(--green);
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
         }
         .faq-plus {
-          color: var(--gold); font-size: 25px; font-weight: 400;
-          flex-shrink: 0; width: 28px; height: 28px;
-          display: grid; place-items: center;
+          color: var(--gold);
+          font-size: 25px;
+          font-weight: 400;
+          flex-shrink: 0;
+          width: 28px;
+          height: 28px;
+          display: grid;
+          place-items: center;
         }
         .faq-answer { padding: 0 35px 20px 3px; }
-        .faq-answer p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+        .faq-answer p {
+          margin: 0;
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 1.85;
+        }
 
         .contact-banner {
           padding: 65px 8%;
@@ -718,29 +1088,73 @@ export default function Home() {
 
         .footer { background: #102820; color: white; padding: 65px 6% 0; }
         .footer-main {
-          max-width: 1300px; margin: auto; padding-bottom: 45px;
-          display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px;
+          max-width: 1300px;
+          margin: auto;
+          padding-bottom: 45px;
+          display: grid;
+          grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+          gap: 40px;
         }
-        .footer-logo { color: white; display: inline-block; margin-bottom: 18px; }
-        .footer-brand p { color: rgba(255,255,255,.6); font-size: 13px; line-height: 1.8; max-width: 280px; }
+        .footer-logo {
+          color: white;
+          display: inline-block;
+          margin-bottom: 18px;
+        }
+        .footer-brand p {
+          color: rgba(255,255,255,.6);
+          font-size: 13px;
+          line-height: 1.8;
+          max-width: 280px;
+        }
         .footer-column { display: flex; flex-direction: column; gap: 13px; }
-        .footer-column h3 { color: var(--gold); font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 2px; margin: 0 0 9px; }
-        .footer-column a, .footer-column span { color: rgba(255,255,255,.7); font-size: 12px; transition: .2s; }
+        .footer-column h3 {
+          color: var(--gold);
+          font-family: 'DM Sans', sans-serif;
+          font-size: 11px;
+          letter-spacing: 2px;
+          margin: 0 0 9px;
+        }
+        .footer-column a, .footer-column span {
+          color: rgba(255,255,255,.7);
+          font-size: 12px;
+          transition: .2s;
+        }
         .footer-column a:hover { color: var(--gold); }
         .footer-bottom {
-          max-width: 1300px; margin: auto; min-height: 75px;
+          max-width: 1300px;
+          margin: auto;
+          min-height: 75px;
           border-top: 1px solid rgba(255,255,255,.15);
-          display: flex; align-items: center; justify-content: space-between; gap: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
         }
         .footer-bottom p { color: rgba(255,255,255,.55); font-size: 11px; }
         .social-links { display: flex; align-items: center; gap: 17px; }
-        .social-links a { color: white; transition: .2s; display: flex; }
-        .social-links a:hover { color: var(--gold); transform: translateY(-2px); }
+        .social-links a {
+          color: white;
+          transition: .2s;
+          display: flex;
+        }
+        .social-links a:hover {
+          color: var(--gold);
+          transform: translateY(-2px);
+        }
         .floating-whatsapp {
-          position: fixed; z-index: 80; right: 22px; bottom: 22px;
-          width: 57px; height: 57px; display: grid; place-items: center;
-          border-radius: 50%; background: #1eaa62; color: white;
-          box-shadow: 0 5px 20px rgba(0,0,0,.2); transition: .2s;
+          position: fixed;
+          z-index: 80;
+          right: 22px;
+          bottom: 22px;
+          width: 57px;
+          height: 57px;
+          display: grid;
+          place-items: center;
+          border-radius: 50%;
+          background: #1eaa62;
+          color: white;
+          box-shadow: 0 5px 20px rgba(0,0,0,.2);
+          transition: .2s;
         }
         .floating-whatsapp:hover { transform: scale(1.08); }
 
@@ -751,6 +1165,7 @@ export default function Home() {
           .destination-grid { grid-template-columns: repeat(2, 1fr); }
           .destination-large { grid-column: span 2; }
         }
+
         @media (max-width: 650px) {
           .header-inner { min-height: 75px; padding: 0 4%; gap: 10px; }
           .logo-main { font-size: 14px; letter-spacing: 1px; }
@@ -764,6 +1179,7 @@ export default function Home() {
           .hero h1 { font-size: 44px; }
           .hero-description { font-size: 14px; }
           .hero-bottom { font-size: 8px; right: 7%; }
+          .hero-video-controls { bottom: 65px; left: 7%; }
           .section-pad { padding: 68px 6%; }
           .tour-grid { grid-template-columns: 1fr; }
           .tour-image { height: 250px; }
@@ -779,10 +1195,19 @@ export default function Home() {
           .gallery-grid img { height: 170px; }
           .faq-section { grid-template-columns: 1fr; gap: 35px; }
           .faq-intro { position: static; }
-          .contact-banner { padding: 55px 7%; flex-direction: column; align-items: flex-start; }
+          .contact-banner {
+            padding: 55px 7%;
+            flex-direction: column;
+            align-items: flex-start;
+          }
           .footer-main { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
-          .footer-bottom { padding: 20px 0; flex-direction: column; align-items: flex-start; }
+          .footer-bottom {
+            padding: 20px 0;
+            flex-direction: column;
+            align-items: flex-start;
+          }
         }
+
         @media (max-width: 380px) {
           .logo-main { font-size: 12px; }
           .ask-button { padding: 10px 8px; }
