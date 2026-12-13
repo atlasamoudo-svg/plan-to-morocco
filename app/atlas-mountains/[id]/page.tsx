@@ -1,7 +1,6 @@
 pimport Link from "next/link";
 import { notFound } from "next/navigation";
 import { tours } from "../../../lib/tours";
-
 export default async function TourDetails({
   params,
 }: {
