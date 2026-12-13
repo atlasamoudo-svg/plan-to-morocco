@@ -828,11 +828,13 @@ export default function Home() {
         }
         .outline-button:hover { background: white; color: var(--green); }
 
+        /* SOUND BUTTON - RIGHT SIDE */
         .hero-video-controls {
           position: absolute;
           z-index: 5;
           bottom: 65px;
-          left: 6%;
+          right: 6%;
+          left: auto;
         }
         .hero-video-controls button {
           background: rgba(24, 62, 50, 0.85);
@@ -1179,7 +1181,14 @@ export default function Home() {
           .hero h1 { font-size: 44px; }
           .hero-description { font-size: 14px; }
           .hero-bottom { font-size: 8px; right: 7%; }
-          .hero-video-controls { bottom: 65px; left: 7%; }
+
+          /* SOUND BUTTON ON THE RIGHT ON MOBILE */
+          .hero-video-controls {
+            bottom: 65px;
+            right: 7%;
+            left: auto;
+          }
+
           .section-pad { padding: 68px 6%; }
           .tour-grid { grid-template-columns: 1fr; }
           .tour-image { height: 250px; }
