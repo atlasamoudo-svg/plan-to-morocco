@@ -141,14 +141,16 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const enableSound = () => {
+  const toggleSound = () => {
     const iframe = videoRef.current;
     if (!iframe?.contentWindow) return;
+
+    const command = soundOn ? "mute" : "unMute";
 
     iframe.contentWindow.postMessage(
       JSON.stringify({
         event: "command",
-        func: "unMute",
+        func: command,
         args: [],
       }),
       "*"
@@ -163,7 +165,7 @@ export default function Home() {
       "*"
     );
 
-    setSoundOn(true);
+    setSoundOn((current) => !current);
   };
 
   const navigation = [
@@ -232,18 +234,32 @@ export default function Home() {
             <WhatsAppIcon />
             ASK HASSAN
           </a>
-
-          <button
-            type="button"
-            className="sound-button"
-            onClick={enableSound}
-            disabled={!videoReady || soundOn}
-          >
-            <span className="sound-icon">{soundOn ? "🔊" : "🔈"}</span>
-            {soundOn ? "SOUND ON" : "CLICK HERE TO ENABLE SOUND"}
-          </button>
         </div>
       </section>
+
+      <div className="video-sound-row">
+        <button
+          type="button"
+          className="sound-button"
+          onClick={toggleSound}
+          aria-label={soundOn ? "Mute video" : "Unmute video"}
+          title={soundOn ? "Mute video" : "Unmute video"}
+          disabled={!videoReady}
+        >
+          {soundOn ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M19 5a10 10 0 0 1 0 14" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              <path d="m17 9 5 6m0-6-5 6" />
+            </svg>
+          )}
+        </button>
+      </div>
 
       <section className="intro section">
         <p className="eyebrow">TRAVEL YOUR WAY</p>
@@ -564,6 +580,13 @@ export default function Home() {
           justify-content: center;
         }
 
+        .whatsapp-button {
+          flex: 0 0 auto;
+          white-space: nowrap;
+          padding: 10px 14px;
+          font-size: 11px;
+        }
+
         .whatsapp-button svg,
         .primary-button svg {
           width: 20px;
@@ -620,30 +643,40 @@ export default function Home() {
           margin-bottom: 30px;
         }
 
-        .sound-button {
+        .video-sound-row {
           display: flex;
+          justify-content: center;
           align-items: center;
-          gap: 10px;
-          margin-top: 22px;
-          padding: 12px 18px;
-          border: 1px solid #ffffffaa;
-          border-radius: 6px;
-          background: #ffffff20;
+          padding: 12px 0;
+          background: #263d30;
+        }
+
+        .sound-button {
+          width: 46px;
+          height: 46px;
+          display: grid;
+          place-items: center;
+          border: 1px solid #ffffff80;
+          border-radius: 50%;
+          background: transparent;
           color: white;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 1px;
           cursor: pointer;
-          backdrop-filter: blur(5px);
+          padding: 10px;
+        }
+
+        .sound-button svg {
+          width: 24px;
+          height: 24px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
         }
 
         .sound-button:disabled {
-          opacity: 0.8;
+          opacity: 0.5;
           cursor: default;
-        }
-
-        .sound-icon {
-          font-size: 21px;
         }
 
         .eyebrow {
@@ -949,22 +982,25 @@ export default function Home() {
 
         .floating-whatsapp {
           position: fixed;
-          right: 22px;
-          bottom: 22px;
+          right: 18px;
+          bottom: 18px;
           z-index: 120;
-          width: 58px;
-          height: 58px;
+          width: 46px;
+          height: 46px;
+          min-width: 46px;
+          max-width: 46px;
           border-radius: 50%;
           background: #20bd62;
           color: white;
           display: grid;
           place-items: center;
-          box-shadow: 0 5px 18px #0003;
+          box-shadow: 0 4px 12px #0003;
+          padding: 0;
         }
 
         .floating-whatsapp svg {
-          width: 32px;
-          height: 32px;
+          width: 25px;
+          height: 25px;
         }
 
         @media (max-width: 1050px) {
@@ -990,7 +1026,7 @@ export default function Home() {
 
           .whatsapp-button {
             margin-left: auto;
-            padding: 10px 11px;
+            padding: 8px 10px;
             font-size: 10px;
           }
 
@@ -1042,7 +1078,7 @@ export default function Home() {
           }
 
           .whatsapp-button {
-            padding: 8px;
+            padding: 7px;
             font-size: 9px;
           }
 
