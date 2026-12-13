@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 const WHATSAPP = "https://wa.me/212673785934";
 const VIDEO_ID = "Z2bla84WBSw";
@@ -119,15 +119,9 @@ function TikTokIcon() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const videoRef = useRef<HTMLIFrameElement>(null);
-
-  // تحميل الفيديو بعد تحميل الصفحة
-  useEffect(() => {
-    const timer = window.setTimeout(() => setVideoReady(true), 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const postToPlayer = (func: string, args: unknown[] = []) => {
     videoRef.current?.contentWindow?.postMessage(
@@ -179,15 +173,13 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        {videoReady && (
-          <iframe
-            ref={videoRef}
-            className="hero-video"
-            src={`https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&start=30&end=70&controls=0&rel=0&playsinline=1&enablejsapi=1`}
-            title="Discover Morocco"
-            allow="autoplay; encrypted-media; picture-in-picture"
-          />
-        )}
+        <iframe
+          ref={videoRef}
+          className="hero-video"
+          src={`https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&start=30&end=70&controls=0&rel=0&playsinline=1&enablejsapi=1`}
+          title="Discover Morocco"
+          allow="autoplay; encrypted-media; picture-in-picture"
+        />
 
         <div className="hero-overlay" />
 
@@ -203,6 +195,29 @@ export default function Home() {
             ASK HASSAN
           </a>
         </div>
+
+        <button
+          type="button"
+          className="hero-gallery-button"
+          onClick={() => setGalleryOpen((current) => !current)}
+          aria-label={galleryOpen ? "Hide photos" : "Show photos"}
+          aria-expanded={galleryOpen}
+          title={galleryOpen ? "Hide photos" : "Show photos"}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+        </button>
+
+        {galleryOpen && (
+          <div className="hero-gallery-panel">
+            <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=500" alt="Marrakech" loading="lazy" decoding="async" />
+            <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=500" alt="Morocco desert" loading="lazy" decoding="async" />
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500" alt="Atlas Mountains" loading="lazy" decoding="async" />
+          </div>
+        )}
       </section>
 
       <div className="video-sound-row">
@@ -213,7 +228,6 @@ export default function Home() {
           aria-label={soundOn ? "Mute video" : "Unmute video"}
           title={soundOn ? "Mute video" : "Unmute video"}
           aria-pressed={soundOn}
-          disabled={!videoReady}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M11 5 6 9H3v6h3l5 4V5Z" />
@@ -535,7 +549,7 @@ export default function Home() {
           overflow: hidden;
           padding: 80px 9%;
           color: white;
-          background: #263d30 url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200") center/cover;
+          background: #263d30;
         }
         .hero-video {
           position: absolute;
@@ -549,6 +563,61 @@ export default function Home() {
           border: 0;
           pointer-events: none;
         }
+
+        .hero-gallery-button {
+          position: absolute;
+          right: 24px;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 5;
+          width: 48px;
+          height: 48px;
+          display: grid;
+          place-items: center;
+          padding: 11px;
+          border: 1px solid #ffffffa8;
+          border-radius: 7px;
+          background: #172820a6;
+          color: white;
+          cursor: pointer;
+          backdrop-filter: blur(8px);
+          transition: background 0.2s, transform 0.2s;
+        }
+        .hero-gallery-button:hover {
+          background: #b67a40e8;
+          transform: translateY(-50%) scale(1.04);
+        }
+        .hero-gallery-button svg {
+          width: 25px;
+          height: 25px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.7;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        .hero-gallery-panel {
+          position: absolute;
+          right: 82px;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 5;
+          display: grid;
+          grid-template-columns: repeat(3, 76px);
+          gap: 7px;
+          padding: 7px;
+          border: 1px solid #ffffff70;
+          border-radius: 8px;
+          background: #172820c9;
+          backdrop-filter: blur(8px);
+        }
+        .hero-gallery-panel img {
+          width: 76px;
+          height: 76px;
+          object-fit: cover;
+          border-radius: 5px;
+        }
+
         .hero-overlay {
           position: absolute;
           inset: 0;
@@ -599,7 +668,6 @@ export default function Home() {
           stroke-linecap: round;
           stroke-linejoin: round;
         }
-        .sound-button:disabled { opacity: 0.5; cursor: default; }
 
         .eyebrow {
           color: #bd874d;
@@ -884,6 +952,26 @@ export default function Home() {
             min-height: 540px;
             padding: 60px 7%;
           }
+          .hero-gallery-button {
+            right: 12px;
+            top: auto;
+            bottom: 14px;
+            transform: none;
+            width: 42px;
+            height: 42px;
+          }
+          .hero-gallery-button:hover { transform: scale(1.04); }
+          .hero-gallery-panel {
+            right: 62px;
+            top: auto;
+            bottom: 14px;
+            transform: none;
+            grid-template-columns: repeat(3, 58px);
+          }
+          .hero-gallery-panel img {
+            width: 58px;
+            height: 58px;
+          }
           .section { padding: 65px 6%; }
           .tour-grid,
           .team-grid,
@@ -910,4 +998,4 @@ export default function Home() {
       `}</style>
     </main>
   );
-        }
+}
