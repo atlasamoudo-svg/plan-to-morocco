@@ -1,975 +1,185 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 
-const whatsapp = "https://wa.me/212673785934";
+const WHATSAPP = "https://wa.me/212673785934";
+const TIKTOK_VIDEO = "https://www.tiktok.com/embed/v2/7590000000000000000";
+
+const photos = [
+  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200",
+  "https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=1200",
+  "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200",
+];
 
 const tours = [
   {
     title: "Atlas Mountains Morocco",
     image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000",
-    description: "Discover Berber villages and spectacular mountain landscapes.",
-    href: "/atlas-mountains",
+    description: "Discover the beautiful Atlas Mountains and traditional Berber villages.",
   },
   {
     title: "Sahara Desert Morocco",
     image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1000",
-    description: "Experience golden dunes and unforgettable desert nights.",
-    href: "/sahara-desert",
+    description: "Experience the magic of the Moroccan Sahara.",
   },
   {
     title: "Marrakech Day Trips",
     image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=1000",
-    description: "Explore Marrakech and the beautiful places around it.",
-    href: "/marrakech-day-trips",
+    description: "Explore beautiful destinations around Marrakech.",
   },
   {
     title: "Trekking Mount Toubkal",
     image: "https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=1000",
-    description: "Discover the High Atlas and climb North Africa's highest peak.",
-    href: "/trekking-mount-toubkal",
+    description: "Discover the High Atlas and climb Mount Toubkal.",
   },
 ];
-
-const team = [
-  {
-    title: "Trip Coordination",
-    description: "Organizing journeys and helping guests plan their Moroccan experience.",
-  },
-  {
-    title: "Local Mountain Guides",
-    description: "Local professionals sharing their knowledge of the Atlas Mountains.",
-  },
-  {
-    title: "Transport Team",
-    description: "Helping guests travel comfortably between destinations.",
-  },
-];
-
-const faqs = [
-  {
-    q: "Are your tours private?",
-    a: "We focus on private trips and tailor-made experiences.",
-  },
-  {
-    q: "Can I customize my trip?",
-    a: "Yes. Contact us and we can discuss your travel plans.",
-  },
-  {
-    q: "How can I book?",
-    a: "Send us your travel dates and plans through WhatsApp.",
-  },
-  {
-    q: "Is transport included?",
-    a: "Transport details depend on the selected tour.",
-  },
-];
-
-function WhatsAppIcon() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M16 .8A15 15 0 0 0 3.1 23.5L1 31l7.7-2A15.1 15.1 0 1 0 16 .8Zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 3.9c.2.3 2.7 4.1 6.5 5.7.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5Z"
-      />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor" />
-    </svg>
-  );
-}
-
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 2.9-4.4 2.9-7.6Z" />
-      <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.2H3v2.7A10 10 0 0 0 12 22Z" />
-      <path fill="#FBBC05" d="M6.4 13.8a6 6 0 0 1 0-3.6V7.5H3a10 10 0 0 0 0 9l3.4-2.7Z" />
-      <path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.7 9.7 0 0 0 12 2a10 10 0 0 0-9 5.5l3.4 2.7C7.2 7.8 9.4 6 12 6Z" />
-    </svg>
-  );
-}
-
-function TripadvisorIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="7" cy="12" r="4.5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="17" cy="12" r="4.5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="7" cy="12" r="1.5" fill="currentColor" />
-      <circle cx="17" cy="12" r="1.5" fill="currentColor" />
-      <path d="M10.5 12h3M3 6l3 2M21 6l-3 2" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function YoutubeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" />
-      <path d="m10 9 5 3-5 3V9Z" fill="#182a21" />
-    </svg>
-  );
-}
-
-function TikTokIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="currentColor" d="M16 2h3c.2 2 1.3 3.5 3 4v3c-2.1 0-4-.8-5.5-2.1v8.2a6.1 6.1 0 1 1-6.1-6.1c.5 0 1 .1 1.5.2v3.2a3.1 3.1 0 1 0 1.6 2.7V2h2.5Z" />
-    </svg>
-  );
-}
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
-
-  const navigation = [
-    ["Home", "/"],
-    ["Tours", "/tours"],
-    ["Our Team", "/our-team"],
-    ["About Us", "/about-us"],
-    ["Blog", "/blog"],
-    ["Contact", "/contact"],
-  ];
+  const [showPhotos, setShowPhotos] = useState(false);
+  const [activePhoto, setActivePhoto] = useState(0);
 
   return (
-    <main>
-      <header className="header">
-        <Link href="/" className="logo" onClick={closeMenu}>
-          PLAN <span>TO MOROCCO</span>
-        </Link>
-
-        <button
-          type="button"
-          className="menu-button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((current) => !current)}
+    <main className="min-h-screen bg-white text-gray-900">
+      <header className="absolute top-0 left-0 z-20 w-full flex justify-between items-center px-5 py-5 text-white">
+        <a href="/" className="text-xl font-bold tracking-wide">
+          PLAN TO MOROCCO
+        </a>
+        <a
+          href={WHATSAPP}
+          className="rounded-full bg-green-600 px-4 py-2 text-sm font-semibold"
         >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <nav className={menuOpen ? "navigation open" : "navigation"}>
-          {navigation.map(([label, href]) => (
-            <Link key={href} href={href} onClick={closeMenu}>
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <a className="whatsapp-button" href={whatsapp} target="_blank" rel="noreferrer">
-          <WhatsAppIcon />
-          ASK HASSAN
+          WhatsApp
         </a>
       </header>
 
-      <section className="hero">
+      <section className="relative h-[85vh] min-h-[500px] w-full overflow-hidden bg-black">
         <iframe
-          className="hero-video"
-          src="https://www.youtube.com/embed/Z2bla84WBSw?autoplay=1&mute=1&loop=1&playlist=Z2bla84WBSw&start=30&end=70&controls=0&rel=0&playsinline=1"
-          title="Discover Morocco"
-          allow="autoplay; encrypted-media; picture-in-picture"
+          src="https://www.tiktok.com/embed/v2/7590000000000000000"
+          className="absolute inset-0 h-full w-full border-0"
+          allow="autoplay; encrypted-media; fullscreen"
+          allowFullScreen
+          title="Plan to Morocco video"
         />
-        <div className="hero-overlay" />
-        <div className="hero-content">
-          <p className="eyebrow">WELCOME TO MOROCCO</p>
-          <h1>Discover the Beauty of Morocco</h1>
-          <p>
-            Explore the Atlas Mountains, experience the Sahara Desert and
-            discover the magic of Marrakech.
+
+        <div className="absolute bottom-8 left-0 z-10 w-full px-5 text-center text-white pointer-events-none">
+          <h1 className="text-3xl md:text-5xl font-bold">
+            Discover Morocco
+          </h1>
+          <p className="mt-3 text-sm md:text-lg">
+            Explore the Atlas Mountains, Sahara Desert and Marrakech.
           </p>
-          <a href={whatsapp} className="primary-button" target="_blank" rel="noreferrer">
-            <WhatsAppIcon />
-            ASK HASSAN
-          </a>
         </div>
+
+        <button
+          onClick={() => setShowPhotos(!showPhotos)}
+          className="absolute bottom-5 right-5 z-30 flex h-12 w-12 items-center justify-center rounded-xl bg-white/90 text-2xl shadow-lg"
+          aria-label="Show photos"
+        >
+          📸
+        </button>
+
+        {showPhotos && (
+          <div className="absolute bottom-20 right-5 z-30 flex gap-2 rounded-xl bg-black/70 p-2">
+            {photos.map((photo, index) => (
+              <button
+                key={photo}
+                onClick={() => setActivePhoto(index)}
+                className="h-12 w-12 overflow-hidden rounded-lg border-2 border-white"
+              >
+                <img
+                  src={photo}
+                  alt="Morocco landscape"
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
+
+        {showPhotos && (
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/90 p-5">
+            <button
+              onClick={() => setShowPhotos(false)}
+              className="absolute right-5 top-5 text-3xl text-white"
+              aria-label="Close photos"
+            >
+              ✕
+            </button>
+            <button
+              onClick={() =>
+                setActivePhoto((activePhoto + photos.length - 1) % photos.length)
+              }
+              className="mr-3 text-3xl text-white"
+            >
+              ‹
+            </button>
+            <img
+              src={photos[activePhoto]}
+              alt="Morocco"
+              className="max-h-[70vh] max-w-[75%] rounded-xl object-contain"
+            />
+            <button
+              onClick={() =>
+                setActivePhoto((activePhoto + 1) % photos.length)
+              }
+              className="ml-3 text-3xl text-white"
+            >
+              ›
+            </button>
+          </div>
+        )}
       </section>
 
-      <section className="intro section">
-        <p className="eyebrow">TRAVEL YOUR WAY</p>
-        <h2>Discover Morocco with Us</h2>
-        <p>
-          From mountain adventures to desert journeys, discover Morocco
-          through meaningful local experiences and tailor-made trips.
+      <section className="px-5 py-14 text-center">
+        <h2 className="text-3xl font-bold">Explore Morocco</h2>
+        <p className="mx-auto mt-3 max-w-xl text-gray-600">
+          Discover unforgettable experiences with Plan to Morocco.
         </p>
-      </section>
 
-      <section className="section tours-section" id="tours">
-        <div className="section-heading">
-          <p className="eyebrow">EXPLORE MOROCCO</p>
-          <h2>Our Tours</h2>
-          <p>Choose your next Moroccan adventure.</p>
-        </div>
-
-        <div className="tour-grid">
+        <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {tours.map((tour) => (
-            <Link href={tour.href} className="tour-card" key={tour.title}>
-              <div className="tour-image">
-                <img src={tour.image} alt={tour.title} />
+            <article
+              key={tour.title}
+              className="overflow-hidden rounded-2xl bg-white shadow-md"
+            >
+              <img
+                src={tour.image}
+                alt={tour.title}
+                className="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <div className="p-5 text-left">
+                <h3 className="text-lg font-bold">{tour.title}</h3>
+                <p className="mt-2 text-sm text-gray-600">
+                  {tour.description}
+                </p>
+                <a
+                  href={WHATSAPP}
+                  className="mt-5 inline-block rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white"
+                >
+                  Discover More
+                </a>
               </div>
-              <div className="tour-info">
-                <h3>{tour.title}</h3>
-                <p>{tour.description}</p>
-                <span>Discover More →</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="about section" id="about">
-        <div>
-          <p className="eyebrow">ABOUT PLAN TO MOROCCO</p>
-          <h2>Discover Morocco Beyond the Ordinary</h2>
-          <p>
-            We help travelers discover Morocco through private journeys,
-            beautiful destinations and local experiences.
-          </p>
-          <Link href="/about-us" className="text-link">Our Story →</Link>
-        </div>
-        <img
-          src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=1000"
-          alt="Morocco mountain landscape"
-        />
-      </section>
-
-      <section className="section team-section" id="team">
-        <div className="section-heading">
-          <p className="eyebrow">THE PEOPLE BEHIND YOUR JOURNEY</p>
-          <h2>Our Team</h2>
-          <p>Local knowledge, careful planning and warm Moroccan hospitality.</p>
-        </div>
-
-        <div className="team-grid">
-          {team.map((member) => (
-            <article className="team-card" key={member.title}>
-              <div className="team-placeholder">✦</div>
-              <h3>{member.title}</h3>
-              <p>{member.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section destinations">
-        <div className="section-heading">
-          <p className="eyebrow">PLACES TO DISCOVER</p>
-          <h2>Explore Morocco</h2>
-        </div>
-        <div className="destination-grid">
-          <div className="destination marrakech">Marrakech</div>
-          <div className="destination atlas">Atlas Mountains</div>
-          <div className="destination sahara">Sahara Desert</div>
-        </div>
-      </section>
-
-      <section className="section why-section">
-        <p className="eyebrow">WHY TRAVEL WITH US</p>
-        <h2>Travel with Confidence</h2>
-        <div className="why-grid">
-          <div>
-            <h3>Local Knowledge</h3>
-            <p>Discover Morocco with local insight.</p>
-          </div>
-          <div>
-            <h3>Private Experiences</h3>
-            <p>Journeys planned around your preferences.</p>
-          </div>
-          <div>
-            <h3>Personal Support</h3>
-            <p>Direct communication when planning your trip.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section gallery-section">
-        <div className="section-heading">
-          <p className="eyebrow">MOMENTS IN MOROCCO</p>
-          <h2>Our Gallery</h2>
-        </div>
-        <div className="gallery-grid">
-          <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=700" alt="Marrakech" />
-          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=700" alt="Morocco desert" />
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" alt="Mountains" />
-        </div>
-      </section>
-
-      <section className="section faq-section">
-        <div className="section-heading">
-          <p className="eyebrow">NEED TO KNOW</p>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        <div className="faq-list">
-          {faqs.map((faq) => (
-            <details key={faq.q}>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="contact-section" id="contact">
-        <p className="eyebrow">LET'S PLAN YOUR JOURNEY</p>
-        <h2>Your Moroccan Adventure Starts Here</h2>
-        <p>Tell us what you would like to discover.</p>
-        <a href={whatsapp} className="primary-button" target="_blank" rel="noreferrer">
-          <WhatsAppIcon />
-          ASK HASSAN
-        </a>
-        <p className="contact-email">
-          <a href="mailto:info@plantomorocco.com">info@plantomorocco.com</a>
+      <footer className="bg-gray-950 px-5 py-10 text-center text-white">
+        <h2 className="text-2xl font-bold">Plan to Morocco</h2>
+        <p className="mt-3 text-sm text-gray-400">
+          Your journey, our passion.
         </p>
-      </section>
-
-      <footer className="footer">
-        <Link href="/" className="logo">PLAN TO MOROCCO</Link>
-        <p>Discover Morocco Your Way.</p>
-
-        <div className="footer-links">
-          <Link href="/tours">Tours</Link>
-          <Link href="/our-team">Our Team</Link>
-          <Link href="/about-us">About Us</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-
-        <div className="footer-socials">
-          <a href="https://maps.app.goo.gl/NQynAcUjAEVYRiCW7?g_st=ac" target="_blank" rel="noreferrer">
-            <GoogleIcon />
-            <span>Google Reviews</span>
-          </a>
-
-          <a href="https://www.tripadvisor.com/Attraction_Review-g293734-d21510004-Reviews-Https_plantomorocco_com-Marrakech_Marrakech_Safi.html" target="_blank" rel="noreferrer">
-            <TripadvisorIcon />
-            <span>Tripadvisor</span>
-          </a>
-
-          <a href="https://www.instagram.com/atlas_mountains_visit/" target="_blank" rel="noreferrer">
-            <InstagramIcon />
-            <span>Instagram</span>
-          </a>
-
-          <a href={whatsapp} target="_blank" rel="noreferrer">
-            <WhatsAppIcon />
-            <span>WhatsApp</span>
-          </a>
-
-          <div className="social-coming-soon">
-            <YoutubeIcon />
-            <span>YouTube</span>
-          </div>
-
-          <div className="social-coming-soon">
-            <TikTokIcon />
-            <span>TikTok</span>
-          </div>
-        </div>
-
-        <p className="footer-note">Find us on Google and Tripadvisor.</p>
-        <p>© {new Date().getFullYear()} Plan to Morocco. All rights reserved.</p>
+        <a
+          href={WHATSAPP}
+          className="mt-5 inline-block rounded-full bg-green-600 px-6 py-3 font-semibold"
+        >
+          Contact us on WhatsApp
+        </a>
+        <p className="mt-8 text-xs text-gray-500">
+          © 2026 Plan to Morocco. All rights reserved.
+        </p>
       </footer>
-
-      <a
-        className="floating-whatsapp"
-        href={whatsapp}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Contact us on WhatsApp"
-      >
-        <WhatsAppIcon />
-      </a>
-
-      <style jsx global>{`
-        * {
-          box-sizing: border-box;
-        }
-
-        html {
-          scroll-behavior: smooth;
-        }
-
-        body {
-          margin: 0;
-          color: #242820;
-          font-family: Arial, sans-serif;
-        }
-
-        a {
-          text-decoration: none;
-          color: inherit;
-        }
-
-        .header {
-          min-height: 82px;
-          padding: 14px 5%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 18px;
-          background: white;
-          position: sticky;
-          top: 0;
-          z-index: 100;
-          box-shadow: 0 2px 15px #0000000c;
-        }
-
-        .logo {
-          font-weight: 900;
-          font-size: 19px;
-          letter-spacing: 1px;
-          color: #253d30;
-          white-space: nowrap;
-        }
-
-        .logo span {
-          color: #b67a40;
-        }
-
-        /* THREE-LINE MENU BUTTON */
-        .menu-button {
-          display: flex !important;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          width: 48px;
-          height: 48px;
-          flex-shrink: 0;
-          border: 0;
-          background: transparent;
-          cursor: pointer;
-          padding: 8px;
-          order: 2;
-          position: relative;
-          z-index: 110;
-        }
-
-        .menu-button span {
-          display: block !important;
-          width: 28px;
-          height: 3px;
-          background: #253d30 !important;
-          margin: 3px 0;
-          border-radius: 5px;
-          transition: 0.2s;
-        }
-
-        .navigation {
-          display: none;
-          position: absolute;
-          top: 100%;
-          right: 5%;
-          width: 260px;
-          flex-direction: column;
-          background: white;
-          box-shadow: 0 12px 30px #00000020;
-          border-radius: 8px;
-          overflow: hidden;
-          z-index: 105;
-        }
-
-        .navigation.open {
-          display: flex !important;
-        }
-
-        .navigation a {
-          padding: 16px 20px;
-          border-bottom: 1px solid #eeeeea;
-          font-size: 14px;
-          font-weight: 600;
-        }
-
-        .navigation a:hover,
-        .footer a:hover {
-          color: #b67a40;
-        }
-
-        .whatsapp-button,
-        .primary-button {
-          background: #238b50;
-          color: white;
-          padding: 13px 20px;
-          border-radius: 5px;
-          font-weight: 700;
-          font-size: 13px;
-          display: inline-flex;
-          gap: 9px;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .whatsapp-button svg,
-        .primary-button svg {
-          width: 20px;
-          height: 20px;
-          flex-shrink: 0;
-        }
-
-        .hero {
-          min-height: 620px;
-          position: relative;
-          display: flex;
-          align-items: center;
-          overflow: hidden;
-          padding: 80px 9%;
-          color: white;
-          background: #263d30 url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=2000") center/cover;
-        }
-
-        .hero-video {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: 100%;
-          height: 100%;
-          min-width: 177.78vh;
-          min-height: 56.25vw;
-          transform: translate(-50%, -50%);
-          border: 0;
-          pointer-events: none;
-        }
-
-        .hero-overlay {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(90deg, #101b18c9, #101b1830);
-        }
-
-        .hero-content {
-          position: relative;
-          z-index: 2;
-          max-width: 650px;
-        }
-
-        .hero h1 {
-          font-size: clamp(42px, 6vw, 75px);
-          line-height: 1.08;
-          margin: 15px 0;
-        }
-
-        .hero-content > p:not(.eyebrow) {
-          font-size: 18px;
-          line-height: 1.8;
-          max-width: 570px;
-          margin-bottom: 30px;
-        }
-
-        .eyebrow {
-          color: #bd874d;
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 2px;
-        }
-
-        .section {
-          padding: 85px 7%;
-        }
-
-        .intro,
-        .section-heading {
-          text-align: center;
-          max-width: 760px;
-          margin: auto;
-        }
-
-        .section h2,
-        .section-heading h2,
-        .contact-section h2 {
-          font-size: clamp(30px, 4vw, 44px);
-          margin: 12px 0;
-          color: #263b30;
-        }
-
-        .intro > p:last-child,
-        .section-heading > p:last-child {
-          color: #73786f;
-          line-height: 1.8;
-        }
-
-        .tours-section,
-        .team-section,
-        .gallery-section {
-          background: #f7f7f3;
-        }
-
-        .tour-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 22px;
-          margin-top: 45px;
-        }
-
-        .tour-card {
-          background: white;
-          border-radius: 9px;
-          overflow: hidden;
-          box-shadow: 0 8px 28px #0000000b;
-          transition: transform 0.25s;
-          display: block;
-        }
-
-        .tour-card:hover {
-          transform: translateY(-6px);
-        }
-
-        .tour-image {
-          height: 230px;
-          overflow: hidden;
-        }
-
-        .tour-image img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: transform 0.4s;
-        }
-
-        .tour-card:hover img {
-          transform: scale(1.05);
-        }
-
-        .tour-info {
-          padding: 20px;
-        }
-
-        .tour-info h3,
-        .team-card h3 {
-          color: #293d30;
-          font-size: 19px;
-        }
-
-        .tour-info p,
-        .team-card p {
-          color: #747970;
-          line-height: 1.7;
-          font-size: 14px;
-        }
-
-        .tour-info span,
-        .text-link {
-          color: #b67a40;
-          font-weight: 700;
-          font-size: 13px;
-        }
-
-        .about {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 55px;
-          align-items: center;
-        }
-
-        .about p {
-          line-height: 1.9;
-          color: #70766e;
-        }
-
-        .about img {
-          width: 100%;
-          height: 390px;
-          object-fit: cover;
-          border-radius: 9px;
-        }
-
-        .team-grid,
-        .why-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 22px;
-          margin-top: 40px;
-        }
-
-        .team-card {
-          text-align: center;
-          padding: 30px 22px;
-          background: white;
-          border-radius: 8px;
-        }
-
-        .team-placeholder {
-          width: 100px;
-          height: 100px;
-          border-radius: 50%;
-          display: grid;
-          place-items: center;
-          background: #e9eee7;
-          color: #b67a40;
-          font-size: 35px;
-          margin: auto;
-        }
-
-        .destination-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
-          margin-top: 35px;
-        }
-
-        .destination {
-          height: 270px;
-          display: flex;
-          align-items: end;
-          padding: 25px;
-          color: white;
-          font-size: 25px;
-          font-weight: 800;
-          border-radius: 8px;
-          background-position: center;
-          background-size: cover;
-        }
-
-        .marrakech {
-          background-image: linear-gradient(0deg, #0009, transparent), url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=900");
-        }
-
-        .atlas {
-          background-image: linear-gradient(0deg, #0009, transparent), url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900");
-        }
-
-        .sahara {
-          background-image: linear-gradient(0deg, #0009, transparent), url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900");
-        }
-
-        .why-section {
-          text-align: center;
-        }
-
-        .why-grid > div {
-          padding: 25px;
-          background: #f7f7f3;
-          border-radius: 8px;
-        }
-
-        .why-grid p {
-          color: #73786f;
-          line-height: 1.7;
-        }
-
-        .gallery-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 15px;
-          margin-top: 35px;
-        }
-
-        .gallery-grid img {
-          width: 100%;
-          height: 270px;
-          object-fit: cover;
-          border-radius: 8px;
-        }
-
-        .faq-list {
-          max-width: 800px;
-          margin: 35px auto 0;
-        }
-
-        .faq-list details {
-          padding: 20px;
-          border-bottom: 1px solid #e5e5df;
-        }
-
-        .faq-list summary {
-          cursor: pointer;
-          font-weight: 700;
-          color: #293d30;
-        }
-
-        .faq-list details p {
-          color: #70766e;
-          line-height: 1.7;
-        }
-
-        .contact-section {
-          text-align: center;
-          padding: 85px 20px;
-          background: #263d30;
-          color: white;
-        }
-
-        .contact-section h2 {
-          color: white;
-        }
-
-        .contact-section > p:not(.eyebrow) {
-          color: #e0e6df;
-        }
-
-        .contact-email {
-          margin-top: 25px;
-        }
-
-        .footer {
-          background: #182a21;
-          color: white;
-          text-align: center;
-          padding: 50px 20px 35px;
-        }
-
-        .footer .logo {
-          color: white;
-        }
-
-        .footer p {
-          color: #c2ccc4;
-          font-size: 13px;
-        }
-
-        .footer-links {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 23px;
-          margin: 25px 0 30px;
-          font-size: 14px;
-        }
-
-        .footer-socials {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          align-items: center;
-          gap: 25px;
-          padding: 25px 10px;
-          border-top: 1px solid #ffffff20;
-          border-bottom: 1px solid #ffffff20;
-        }
-
-        .footer-socials a,
-        .social-coming-soon {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 8px;
-          color: white;
-          font-size: 12px;
-          font-weight: 600;
-        }
-
-        .footer-socials svg {
-          width: 29px;
-          height: 29px;
-        }
-
-        .footer-note {
-          margin-top: 22px;
-        }
-
-        .floating-whatsapp {
-          position: fixed;
-          right: 22px;
-          bottom: 22px;
-          z-index: 120;
-          width: 58px;
-          height: 58px;
-          border-radius: 50%;
-          background: #20bd62;
-          color: white;
-          display: grid;
-          place-items: center;
-          box-shadow: 0 5px 18px #0003;
-        }
-
-        .floating-whatsapp svg {
-          width: 32px;
-          height: 32px;
-        }
-
-        @media (max-width: 1050px) {
-          .tour-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-
-        @media (max-width: 760px) {
-          .header {
-            min-height: 72px;
-            padding: 10px 4%;
-            gap: 8px;
-          }
-
-          .logo {
-            font-size: 15px;
-          }
-
-          .menu-button {
-            order: 3;
-          }
-
-          .whatsapp-button {
-            margin-left: auto;
-            padding: 10px 11px;
-            font-size: 10px;
-          }
-
-          .navigation {
-            left: 0;
-            right: 0;
-            width: 100%;
-            border-radius: 0;
-          }
-
-          .hero {
-            min-height: 540px;
-            padding: 60px 7%;
-          }
-
-          .section {
-            padding: 65px 6%;
-          }
-
-          .tour-grid,
-          .team-grid,
-          .why-grid,
-          .destination-grid,
-          .gallery-grid,
-          .about {
-            grid-template-columns: 1fr;
-          }
-
-          .tour-image {
-            height: 250px;
-          }
-
-          .about img {
-            height: 280px;
-          }
-
-          .destination {
-            height: 230px;
-          }
-
-          .gallery-grid img {
-            height: 240px;
-          }
-        }
-
-        @media (max-width: 380px) {
-          .logo {
-            font-size: 12px;
-          }
-
-          .whatsapp-button {
-            padding: 8px;
-            font-size: 9px;
-          }
-
-          .menu-button {
-            width: 42px;
-          }
-        }
-      `}</style>
     </main>
   );
 }
