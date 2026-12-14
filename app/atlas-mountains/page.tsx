@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 const tours = [
   {
     duration: "2 Days",
@@ -39,16 +37,22 @@ export default function AtlasMountainsPage() {
   return (
     <main className="atlas-page">
       <header className="atlas-hero">
-        <Link href="/" className="back-link">
-          ← Back to Home
-        </Link>
-
-        <p className="eyebrow">PLAN TO MOROCCO</p>
-        <h1>Atlas Mountains Morocco</h1>
-        <p className="hero-description">
-          Discover the beauty of the High Atlas Mountains,
-          traditional Berber villages and unforgettable trekking experiences.
-        </p>
+        <div className="atlas-hero-content">
+          <span className="atlas-label">MOROCCO • HIGH ATLAS</span>
+          <h1>Discover the Atlas Mountains</h1>
+          <p className="hero-description">
+            Explore breathtaking mountain landscapes, traditional Berber
+            villages and unforgettable adventures in the heart of Morocco.
+          </p>
+          <a
+            className="hero-whatsapp"
+            href="https://wa.me/212673785934?text=Hello%2C%20I%20would%20like%20to%20plan%20an%20Atlas%20Mountains%20trip."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat with us on WhatsApp <span>→</span>
+          </a>
+        </div>
       </header>
 
       <section className="tours-section">
@@ -67,14 +71,12 @@ export default function AtlasMountainsPage() {
               >
                 <span className="duration">{tour.duration}</span>
               </div>
-
               <div className="tour-content">
                 <h3>{tour.title}</h3>
                 <p>
                   Explore mountain landscapes, local villages
                   and the authentic High Atlas.
                 </p>
-
                 <a
                   className="tour-button"
                   href={`https://wa.me/212673785934?text=${encodeURIComponent(
@@ -91,15 +93,6 @@ export default function AtlasMountainsPage() {
         </div>
       </section>
 
-      <footer className="atlas-footer">
-        <h2>Discover Morocco with us</h2>
-        <p>Plan your next Atlas Mountains adventure.</p>
-        <a href="https://wa.me/212673785934">
-          Contact Us on WhatsApp
-        </a>
-        <p className="copyright">© Plan to Morocco</p>
-      </footer>
-
       <style jsx>{`
         .atlas-page {
           background: #f8f7f2;
@@ -109,39 +102,66 @@ export default function AtlasMountainsPage() {
         }
 
         .atlas-hero {
-          padding: 35px 20px 85px;
+          min-height: 590px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 90px 20px;
           text-align: center;
-          background: #263b30;
+          background:
+            linear-gradient(rgba(10, 30, 22, 0.48), rgba(10, 30, 22, 0.58)),
+            url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90")
+              center / cover no-repeat;
           color: white;
         }
 
-        .back-link {
-          display: block;
-          text-align: left;
-          max-width: 1100px;
-          margin: 0 auto 65px;
-          color: #e5c58b;
-          text-decoration: none;
+        .atlas-hero-content {
+          max-width: 850px;
+          margin: 0 auto;
         }
 
-        .eyebrow {
-          color: #b9955b;
+        .atlas-label {
+          display: inline-block;
+          color: #e5c58b;
           letter-spacing: 3px;
           font-size: 12px;
           font-weight: bold;
+          margin-bottom: 18px;
         }
 
-        h1 {
+        .atlas-hero h1 {
           font-family: Georgia, serif;
-          font-size: clamp(36px, 6vw, 62px);
-          margin: 18px 0;
+          font-size: clamp(38px, 6vw, 70px);
+          line-height: 1.1;
+          margin: 0 0 22px;
+          color: white;
         }
 
         .hero-description {
           max-width: 650px;
           margin: 0 auto;
           line-height: 1.8;
-          color: #e6e5dc;
+          color: #f0f0ed;
+          font-size: 17px;
+        }
+
+        .hero-whatsapp {
+          display: inline-flex;
+          align-items: center;
+          gap: 18px;
+          margin-top: 30px;
+          padding: 15px 23px;
+          background: #20a65a;
+          color: white;
+          border-radius: 5px;
+          text-decoration: none;
+          font-weight: bold;
+          transition: 0.2s;
+        }
+
+        .hero-whatsapp:hover {
+          background: #168348;
+          transform: translateY(-2px);
         }
 
         .tours-section {
@@ -153,6 +173,13 @@ export default function AtlasMountainsPage() {
         .section-heading {
           text-align: center;
           margin-bottom: 45px;
+        }
+
+        .eyebrow {
+          color: #b9955b;
+          letter-spacing: 3px;
+          font-size: 12px;
+          font-weight: bold;
         }
 
         .section-heading h2 {
@@ -227,34 +254,15 @@ export default function AtlasMountainsPage() {
           background: #b9955b;
         }
 
-        .atlas-footer {
-          background: #263b30;
-          color: white;
-          text-align: center;
-          padding: 55px 20px 25px;
-        }
+        @media (max-width: 650px) {
+          .atlas-hero {
+            min-height: 540px;
+            padding: 70px 22px;
+          }
 
-        .atlas-footer h2 {
-          font-family: Georgia, serif;
-        }
-
-        .atlas-footer p {
-          color: #ddd;
-        }
-
-        .atlas-footer a {
-          display: inline-block;
-          margin: 15px 0;
-          padding: 13px 22px;
-          background: #b9955b;
-          color: white;
-          border-radius: 5px;
-          text-decoration: none;
-        }
-
-        .atlas-footer .copyright {
-          margin-top: 35px;
-          font-size: 12px;
+          .hero-description {
+            font-size: 15px;
+          }
         }
       `}</style>
     </main>
