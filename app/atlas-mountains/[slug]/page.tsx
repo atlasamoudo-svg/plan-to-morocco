@@ -17,10 +17,14 @@ export default function AtlasTourDetails() {
   }
 
   const whatsappMessage = encodeURIComponent(
-    `Hello, I would like to book or get more information about ${tour.title}.`
+    `Hello, I would like to book or get more information about ${tour.title}. Please confirm availability, price and details for my group.`
   );
 
   const photos = [tour.image, ...tour.gallery].filter(Boolean);
+
+  const hasPrice =
+    tour.price &&
+    tour.price.toLowerCase() !== "on request";
 
   return (
     <main style={styles.main}>
@@ -39,6 +43,7 @@ export default function AtlasTourDetails() {
               style={styles.mainImage}
               onClick={() => setSelectedImage(photos[0])}
             />
+
             <button
               style={styles.viewPhotos}
               onClick={() => setSelectedImage(photos[0])}
@@ -57,6 +62,7 @@ export default function AtlasTourDetails() {
                 onClick={() => setSelectedImage(photo)}
               />
             ))}
+
             {photos.length < 2 && (
               <div style={styles.photoPlaceholder}>
                 More photos coming soon
@@ -77,6 +83,7 @@ export default function AtlasTourDetails() {
             >
               ×
             </button>
+
             <img
               src={selectedImage}
               alt={tour.title}
@@ -99,6 +106,68 @@ export default function AtlasTourDetails() {
           <p style={styles.description}>{tour.description}</p>
         </section>
 
+        {/* BOOKING CARD */}
+        <section style={styles.bookingCard}>
+          <div>
+            <span style={styles.priceLabel}>Tour Price</span>
+
+            {hasPrice ? (
+              <h2 style={styles.bookingPrice}>
+                {tour.price}
+                <span style={styles.bookingPerPerson}>
+                  {" "}per person
+                </span>
+              </h2>
+            ) : (
+              <h2 style={styles.requestPrice}>
+                Price on Request
+              </h2>
+            )}
+
+            <p style={styles.priceNote}>
+              Book Now / Pay Later
+            </p>
+
+            <p style={styles.bookingDescription}>
+              Contact us to check availability and confirm your booking.
+            </p>
+          </div>
+
+          <a
+            href={`https://wa.me/212673785934?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={styles.bookButton}
+          >
+            Book Now / Pay Later →
+          </a>
+        </section>
+
+        {/* GROUP PRICING */}
+        {tour.groupPricing && tour.groupPricing.length > 0 && (
+          <section style={styles.bookingSection}>
+            <h2 style={styles.sectionTitle}>Group Pricing</h2>
+
+            <p style={styles.priceLabel}>Price per person</p>
+
+            <div style={styles.pricingGrid}>
+              {tour.groupPricing.map((item) => (
+                <div key={item.people} style={styles.priceCard}>
+                  <strong>{item.people}</strong>
+
+                  <h3 style={styles.price}>
+                    {item.price}
+                  </h3>
+
+                  <span style={styles.perPerson}>
+                    per person
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ITINERARY */}
         <section style={styles.section}>
           <h2 style={styles.sectionTitle}>Tour Itinerary</h2>
@@ -106,11 +175,19 @@ export default function AtlasTourDetails() {
           <div style={styles.timeline}>
             {tour.itinerary.map((item, index) => (
               <div key={index} style={styles.day}>
-                <div style={styles.dayNumber}>{index + 1}</div>
+                <div style={styles.dayNumber}>
+                  {index + 1}
+                </div>
 
                 <div style={styles.dayContent}>
-                  <span style={styles.dayTime}>{item.time}</span>
-                  <h3 style={styles.dayTitle}>{item.title}</h3>
+                  <span style={styles.dayTime}>
+                    {item.time}
+                  </span>
+
+                  <h3 style={styles.dayTitle}>
+                    {item.title}
+                  </h3>
+
                   <p style={styles.dayDescription}>
                     {item.description}
                   </p>
@@ -145,7 +222,9 @@ export default function AtlasTourDetails() {
               onClick={() => setActiveTab("included")}
               style={{
                 ...styles.tab,
-                ...(activeTab === "included" ? styles.activeTab : {}),
+                ...(activeTab === "included"
+                  ? styles.activeTab
+                  : {}),
               }}
             >
               ✓ Included
@@ -155,7 +234,9 @@ export default function AtlasTourDetails() {
               onClick={() => setActiveTab("excluded")}
               style={{
                 ...styles.tab,
-                ...(activeTab === "excluded" ? styles.activeTab : {}),
+                ...(activeTab === "excluded"
+                  ? styles.activeTab
+                  : {}),
               }}
             >
               ✕ Not included
@@ -176,48 +257,6 @@ export default function AtlasTourDetails() {
                     {item}
                   </div>
                 ))}
-          </div>
-        </section>
-
-        {/* GROUP PRICING */}
-        <section style={styles.bookingSection}>
-          <h2 style={styles.sectionTitle}>Group Pricing</h2>
-          <p style={styles.priceLabel}>Price per person</p>
-
-          <div style={styles.pricingGrid}>
-            {[
-              { people: "2–4 people", price: "€140" },
-              { people: "5–8 people", price: "€135" },
-              { people: "9–12 people", price: "€120" },
-            ].map((item) => (
-              <div key={item.people} style={styles.priceCard}>
-                <strong>{item.people}</strong>
-                <h3 style={styles.price}>{item.price}</h3>
-                <span style={styles.perPerson}>per person</span>
-              </div>
-            ))}
-          </div>
-
-          {/* BOOKING */}
-          <div style={styles.booking}>
-            <div>
-              <span style={styles.priceLabel}>Starting from</span>
-              <h2 style={styles.bookingPrice}>
-                €120 <span>per person</span>
-              </h2>
-              <p style={styles.priceNote}>
-                Book Now / Pay Later
-              </p>
-            </div>
-
-            <a
-              href={`https://wa.me/212673785934?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={styles.bookButton}
-            >
-              Book Now / Pay Later →
-            </a>
           </div>
         </section>
 
@@ -368,6 +407,98 @@ const styles: { [key: string]: React.CSSProperties } = {
     marginTop: "20px",
   },
 
+  bookingCard: {
+    marginTop: "30px",
+    padding: "28px",
+    background: "#f8f9f6",
+    border: "1px solid #e5e9e3",
+    borderRadius: "12px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "20px",
+    flexWrap: "wrap",
+  },
+
+  priceLabel: {
+    color: "#718174",
+    fontSize: "14px",
+  },
+
+  bookingPrice: {
+    color: "#263b30",
+    fontSize: "32px",
+    margin: "10px 0",
+  },
+
+  bookingPerPerson: {
+    fontSize: "15px",
+    fontWeight: 400,
+    color: "#718174",
+  },
+
+  requestPrice: {
+    color: "#ad8951",
+    fontSize: "26px",
+    margin: "10px 0",
+  },
+
+  priceNote: {
+    color: "#29934b",
+    fontWeight: "bold",
+    fontSize: "14px",
+    margin: "8px 0",
+  },
+
+  bookingDescription: {
+    color: "#718174",
+    fontSize: "13px",
+    lineHeight: 1.6,
+    marginBottom: 0,
+  },
+
+  bookButton: {
+    background: "#21864b",
+    color: "white",
+    padding: "16px 24px",
+    borderRadius: "7px",
+    textDecoration: "none",
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+
+  bookingSection: {
+    marginTop: "35px",
+    padding: "30px",
+    background: "#f8f9f6",
+    borderRadius: "12px",
+  },
+
+  pricingGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+    gap: "15px",
+  },
+
+  priceCard: {
+    background: "white",
+    padding: "22px 15px",
+    borderRadius: "10px",
+    textAlign: "center",
+    border: "1px solid #e5e9e3",
+  },
+
+  price: {
+    color: "#ad8951",
+    fontSize: "28px",
+    margin: "10px 0",
+  },
+
+  perPerson: {
+    color: "#718174",
+    fontSize: "13px",
+  },
+
   section: {
     marginTop: "55px",
   },
@@ -498,76 +629,5 @@ const styles: { [key: string]: React.CSSProperties } = {
     color: "#c35b51",
     fontWeight: "bold",
     fontSize: "22px",
-  },
-
-  bookingSection: {
-    marginTop: "55px",
-    padding: "30px",
-    background: "#f8f9f6",
-    borderRadius: "12px",
-  },
-
-  pricingGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-    gap: "15px",
-  },
-
-  priceCard: {
-    background: "white",
-    padding: "22px 15px",
-    borderRadius: "10px",
-    textAlign: "center",
-    border: "1px solid #e5e9e3",
-  },
-
-  priceLabel: {
-    color: "#718174",
-    fontSize: "14px",
-  },
-
-  price: {
-    color: "#ad8951",
-    fontSize: "28px",
-    margin: "10px 0",
-  },
-
-  perPerson: {
-    color: "#718174",
-    fontSize: "13px",
-  },
-
-  booking: {
-    marginTop: "25px",
-    padding: "25px",
-    background: "#ffffff",
-    borderRadius: "10px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "20px",
-    flexWrap: "wrap",
-  },
-
-  bookingPrice: {
-    color: "#263b30",
-    fontSize: "30px",
-    margin: "8px 0",
-  },
-
-  priceNote: {
-    color: "#29934b",
-    fontWeight: "bold",
-    fontSize: "14px",
-  },
-
-  bookButton: {
-    background: "#21864b",
-    color: "white",
-    padding: "16px 24px",
-    borderRadius: "7px",
-    textDecoration: "none",
-    fontWeight: "bold",
-    textAlign: "center",
   },
 };
