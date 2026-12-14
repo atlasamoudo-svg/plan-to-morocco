@@ -1,22 +1,9 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import SiteShell from "../components/SiteShell";
+import SiteShell from "../../components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Plan to Morocco",
-  description: "Discover Morocco with Plan to Morocco.",
-};
-
-export default function RootLayout({
+export default function FrontendLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body>
-        <SiteShell>{children}</SiteShell>
-      </body>
-    </html>
-  );
+}) {
+  return <SiteShell>{children}</SiteShell>;
 }
