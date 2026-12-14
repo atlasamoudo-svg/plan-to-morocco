@@ -1,7 +1,37 @@
 "use client";
 
-import Link from "next/link";
-import { atlasTours } from "../atlas-tours";
+const tours = [
+  {
+    duration: "2 Days",
+    title: "2-Day Atlas Mountains Trek",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
+  },
+  {
+    duration: "3 Days",
+    title: "3-Day Atlas Mountains Trek",
+    image:
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85",
+  },
+  {
+    duration: "4 Days",
+    title: "4-Day Atlas Mountains Trek",
+    image:
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85",
+  },
+  {
+    duration: "5 Days",
+    title: "5-Day Atlas Mountains Trek",
+    image:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",
+  },
+  {
+    duration: "6 Days",
+    title: "6-Day Atlas Mountains Trek",
+    image:
+      "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1200&q=85",
+  },
+];
 
 export default function AtlasMountainsPage() {
   return (
@@ -11,56 +41,57 @@ export default function AtlasMountainsPage() {
           <span className="atlas-label">MOROCCO • HIGH ATLAS</span>
           <h1>Discover the Atlas Mountains</h1>
           <p className="hero-description">
-            Explore breathtaking mountain landscapes, traditional Amazigh
+            Explore breathtaking mountain landscapes, traditional Berber
             villages and unforgettable adventures in the heart of Morocco.
           </p>
+          <a
+            className="hero-whatsapp"
+            href="https://wa.me/212673785934?text=Hello%2C%20I%20would%20like%20to%20plan%20an%20Atlas%20Mountains%20trip."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat with us on WhatsApp <span>→</span>
+          </a>
         </div>
       </header>
 
       <section className="tours-section">
         <div className="section-heading">
           <p className="eyebrow">EXPLORE THE ATLAS</p>
-          <h2>Atlas Mountains Experiences</h2>
-          <p>Choose the experience that suits your journey.</p>
+          <h2>Atlas Mountains Trekking Tours</h2>
+          <p>Choose the trekking duration that suits your journey.</p>
         </div>
 
         <div className="tours-grid">
-          {atlasTours.map((tour) => (
-            <article className="tour-card" key={tour.slug}>
-              <Link
-                href={`/atlas-mountains/${tour.slug}`}
+          {tours.map((tour) => (
+            <article className="tour-card" key={tour.duration}>
+              <div
                 className="tour-image"
                 style={{ backgroundImage: `url("${tour.image}")` }}
-                aria-label={`Discover ${tour.title}`}
               >
                 <span className="duration">{tour.duration}</span>
-              </Link>
-
+              </div>
               <div className="tour-content">
                 <h3>{tour.title}</h3>
-                <p>{tour.subtitle}</p>
-
-                <Link
+                <p>
+                  Explore mountain landscapes, local villages
+                  and the authentic High Atlas.
+                </p>
+                <a
                   className="tour-button"
-                  href={`/atlas-mountains/${tour.slug}`}
+                  href={`https://wa.me/212673785934?text=${encodeURIComponent(
+                    `Hello, I would like more information about the ${tour.title}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   View Tour →
-                </Link>
+                </a>
               </div>
             </article>
           ))}
         </div>
       </section>
-
-      <a
-        className="floating-whatsapp"
-        href="https://wa.me/212673785934"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Contact us on WhatsApp"
-      >
-        ☎
-      </a>
 
       <style jsx>{`
         .atlas-page {
@@ -114,6 +145,25 @@ export default function AtlasMountainsPage() {
           font-size: 17px;
         }
 
+        .hero-whatsapp {
+          display: inline-flex;
+          align-items: center;
+          gap: 18px;
+          margin-top: 30px;
+          padding: 15px 23px;
+          background: #20a65a;
+          color: white;
+          border-radius: 5px;
+          text-decoration: none;
+          font-weight: bold;
+          transition: 0.2s;
+        }
+
+        .hero-whatsapp:hover {
+          background: #168348;
+          transform: translateY(-2px);
+        }
+
         .tours-section {
           max-width: 1150px;
           margin: auto;
@@ -153,15 +203,9 @@ export default function AtlasMountainsPage() {
           border-radius: 12px;
           overflow: hidden;
           box-shadow: 0 5px 22px rgba(0, 0, 0, 0.07);
-          transition: transform 0.25s;
-        }
-
-        .tour-card:hover {
-          transform: translateY(-5px);
         }
 
         .tour-image {
-          display: block;
           height: 220px;
           background-size: cover;
           background-position: center;
@@ -192,7 +236,7 @@ export default function AtlasMountainsPage() {
         .tour-content p {
           color: #777;
           line-height: 1.7;
-          min-height: 45px;
+          min-height: 55px;
         }
 
         .tour-button {
@@ -210,29 +254,6 @@ export default function AtlasMountainsPage() {
           background: #b9955b;
         }
 
-        .floating-whatsapp {
-          position: fixed;
-          right: 22px;
-          bottom: 25px;
-          width: 58px;
-          height: 58px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: #20a65a;
-          color: white;
-          border-radius: 50%;
-          font-size: 29px;
-          text-decoration: none;
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-          z-index: 1000;
-        }
-
-        .floating-whatsapp:hover {
-          background: #168348;
-          transform: scale(1.08);
-        }
-
         @media (max-width: 650px) {
           .atlas-hero {
             min-height: 540px;
@@ -246,4 +267,4 @@ export default function AtlasMountainsPage() {
       `}</style>
     </main>
   );
-}
+      }
