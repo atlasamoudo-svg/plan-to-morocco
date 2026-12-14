@@ -1,35 +1,42 @@
 "use client";
 
+import Link from "next/link";
+
 const tours = [
   {
     duration: "2 Days",
     title: "2-Day Atlas Mountains Trek",
     image:
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
+    slug: "imnan-valley-imlil",
   },
   {
     duration: "3 Days",
     title: "3-Day Atlas Mountains Trek",
     image:
       "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85",
+    slug: "azzaden-valley",
   },
   {
     duration: "4 Days",
     title: "4-Day Atlas Mountains Trek",
     image:
       "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85",
+    slug: "ouirgane-tizian",
   },
   {
     duration: "5 Days",
     title: "5-Day Atlas Mountains Trek",
     image:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",
+    slug: "megdaz-villages",
   },
   {
     duration: "6 Days",
     title: "6-Day Atlas Mountains Trek",
     image:
       "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1200&q=85",
+    slug: "imlil-berber-villages",
   },
 ];
 
@@ -65,28 +72,31 @@ export default function AtlasMountainsPage() {
         <div className="tours-grid">
           {tours.map((tour) => (
             <article className="tour-card" key={tour.duration}>
-              <div
-                className="tour-image"
-                style={{ backgroundImage: `url("${tour.image}")` }}
+              <Link
+                href={`/atlas-mountains/${tour.slug}`}
+                className="tour-image-link"
+                aria-label={`View ${tour.title}`}
               >
-                <span className="duration">{tour.duration}</span>
-              </div>
+                <div
+                  className="tour-image"
+                  style={{ backgroundImage: `url("${tour.image}")` }}
+                >
+                  <span className="duration">{tour.duration}</span>
+                </div>
+              </Link>
+
               <div className="tour-content">
                 <h3>{tour.title}</h3>
                 <p>
                   Explore mountain landscapes, local villages
                   and the authentic High Atlas.
                 </p>
-                <a
+                <Link
                   className="tour-button"
-                  href={`https://wa.me/212673785934?text=${encodeURIComponent(
-                    `Hello, I would like more information about the ${tour.title}.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/atlas-mountains/${tour.slug}`}
                 >
                   View Tour →
-                </a>
+                </Link>
               </div>
             </article>
           ))}
@@ -205,6 +215,11 @@ export default function AtlasMountainsPage() {
           box-shadow: 0 5px 22px rgba(0, 0, 0, 0.07);
         }
 
+        .tour-image-link {
+          display: block;
+          text-decoration: none;
+        }
+
         .tour-image {
           height: 220px;
           background-size: cover;
@@ -267,4 +282,4 @@ export default function AtlasMountainsPage() {
       `}</style>
     </main>
   );
-      }
+}
