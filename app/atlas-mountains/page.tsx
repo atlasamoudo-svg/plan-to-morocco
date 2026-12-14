@@ -1,44 +1,7 @@
-"use client";
-
 import Link from "next/link";
+import { atlasTours } from "../atlas-tours";
 
-const tours = [
-  {
-    duration: "2 Days",
-    title: "2-Day Atlas Mountains Trek",
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
-    slug: "imnan-valley-imlil",
-  },
-  {
-    duration: "3 Days",
-    title: "3-Day Atlas Mountains Trek",
-    image:
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85",
-    slug: "azzaden-valley",
-  },
-  {
-    duration: "4 Days",
-    title: "4-Day Atlas Mountains Trek",
-    image:
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85",
-    slug: "ouirgane-tizian",
-  },
-  {
-    duration: "5 Days",
-    title: "5-Day Atlas Mountains Trek",
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",
-    slug: "megdaz-villages",
-  },
-  {
-    duration: "6 Days",
-    title: "6-Day Atlas Mountains Trek",
-    image:
-      "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1200&q=85",
-    slug: "imlil-berber-villages",
-  },
-];
+const tours = atlasTours.slice(0, 5);
 
 export default function AtlasMountainsPage() {
   return (
@@ -66,12 +29,12 @@ export default function AtlasMountainsPage() {
         <div className="section-heading">
           <p className="eyebrow">EXPLORE THE ATLAS</p>
           <h2>Atlas Mountains Trekking Tours</h2>
-          <p>Choose the trekking duration that suits your journey.</p>
+          <p>Choose the trekking experience that suits your journey.</p>
         </div>
 
         <div className="tours-grid">
           {tours.map((tour) => (
-            <article className="tour-card" key={tour.duration}>
+            <article className="tour-card" key={tour.slug}>
               <Link
                 href={`/atlas-mountains/${tour.slug}`}
                 className="tour-image-link"
@@ -87,10 +50,7 @@ export default function AtlasMountainsPage() {
 
               <div className="tour-content">
                 <h3>{tour.title}</h3>
-                <p>
-                  Explore mountain landscapes, local villages
-                  and the authentic High Atlas.
-                </p>
+                <p>{tour.subtitle}</p>
                 <Link
                   className="tour-button"
                   href={`/atlas-mountains/${tour.slug}`}
