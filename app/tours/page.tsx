@@ -146,9 +146,12 @@ export default function ToursPage() {
         }
 
         .tour-image {
+          display: block;
           height: 290px;
           position: relative;
           overflow: hidden;
+          text-decoration: none;
+          cursor: pointer;
         }
 
         .tour-image img {
@@ -296,10 +299,14 @@ export default function ToursPage() {
       <section className="tours-grid">
         {tours.map((tour) => (
           <article className="tour-card" key={tour.title}>
-            <div className="tour-image">
+            <Link
+              href={tour.href}
+              className="tour-image"
+              aria-label={`Explore ${tour.title}`}
+            >
               <img src={tour.image} alt={tour.title} loading="lazy" />
               <span className="tour-label">{tour.label}</span>
-            </div>
+            </Link>
 
             <div className="tour-content">
               <h3>{tour.title}</h3>
