@@ -1,14 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { useState } from "react";
+import { useParams, notFound } from "next/navigation";
 import { getAtlasTour } from "../../atlas-tours";
 
-export default async function AtlasTourDetails({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
+export default function AtlasTourDetails() {
+  const { slug } = useParams<{ slug: string }>();
   const tour = getAtlasTour(slug);
+
+  const [activeTab, setActiveTab] = useState<"included" | "excluded">("included");
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   if (!tour) {
     notFound();
@@ -18,104 +20,505 @@ export default async function AtlasTourDetails({
     `Hello, I would like to book or get more information about ${tour.title}.`
   );
 
+  const photos = [tour.image, ...tour.gallery].filter(Boolean);
+
   return (
-    <main style={{ background: "#f8f7f2", color: "#263b30", minHeight: "100vh", fontFamily: "Arial, sans-serif" }}>
-      <div style={{ maxWidth: "1100px", margin: "auto", padding: "30px 20px" }}>
-        <Link href="/atlas-mountains" style={{ color: "#263b30", textDecoration: "none" }}>
+    <main style={styles.main}>
+      <div style={styles.container}>
+
+        <Link href="/atlas-mountains" style={styles.back}>
           ← Back to Atlas Mountains
         </Link>
 
-        <div style={{ marginTop: "25px" }}>
-          <img
-            src={tour.image}
-            alt={tour.title}
-            style={{ width: "100%", height: "420px", objectFit: "cover", borderRadius: "12px" }}
-          />
-        </div>
+        {/* PHOTO GALLERY */}
+        <section style={styles.gallery}>
+          <div style={styles.mainPhoto}>
+            <img
+              src={photos[0]}
+              alt={tour.title}
+              style={styles.mainImage}
+              onClick={() => setSelectedImage(photos[0])}
+            />
+            <button
+              style={styles.viewPhotos}
+              onClick={() => setSelectedImage(photos[0])}
+            >
+              <span>▦</span> View all photos
+            </button>
+          </div>
 
-        <p style={{ color: "#b9955b", fontWeight: "bold", marginTop: "30px" }}>
-          {tour.duration} · {tour.location}
-        </p>
+          <div style={styles.sidePhotos}>
+            {photos.slice(1, 5).map((photo, index) => (
+              <img
+                key={index}
+                src={photo}
+                alt={`${tour.title} ${index + 1}`}
+                style={styles.smallImage}
+                onClick={() => setSelectedImage(photo)}
+              />
+            ))}
+            {photos.length < 2 && (
+              <div style={styles.photoPlaceholder}>
+                More photos coming soon
+              </div>
+            )}
+          </div>
+        </section>
 
-        <h1 style={{ fontFamily: "Georgia, serif", fontSize: "42px" }}>
-          {tour.title}
-        </h1>
-
-        <h3>{tour.subtitle}</h3>
-
-        <p style={{ lineHeight: 1.9, color: "#666" }}>
-          {tour.description}
-        </p>
-
-        {tour.gallery.length > 0 && (
-          <section style={{ marginTop: "35px" }}>
-            <h2>Photo Gallery</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "15px" }}>
-              {tour.gallery.map((photo, index) => (
-                <img
-                  key={index}
-                  src={photo}
-                  alt={`${tour.title} ${index + 1}`}
-                  style={{ width: "100%", height: "200px", objectFit: "cover", borderRadius: "10px" }}
-                />
-              ))}
-            </div>
-          </section>
+        {/* IMAGE LIGHTBOX */}
+        {selectedImage && (
+          <div
+            style={styles.lightbox}
+            onClick={() => setSelectedImage(null)}
+          >
+            <button
+              style={styles.closeButton}
+              onClick={() => setSelectedImage(null)}
+            >
+              ×
+            </button>
+            <img
+              src={selectedImage}
+              alt={tour.title}
+              style={styles.lightboxImage}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </div>
         )}
 
-        <section style={{ marginTop: "40px" }}>
-          <h2>Tour Itinerary</h2>
-          {tour.itinerary.map((item, index) => (
-            <div key={index} style={{ background: "white", padding: "20px", marginBottom: "12px", borderRadius: "10px" }}>
-              <strong style={{ color: "#b9955b" }}>{item.time}</strong>
-              <h3>{item.title}</h3>
-              <p style={{ color: "#666", lineHeight: 1.7 }}>{item.description}</p>
-            </div>
-          ))}
+        {/* TOUR INTRODUCTION */}
+        <section style={styles.intro}>
+          <p style={styles.meta}>
+            {tour.duration} <span>·</span> {tour.location}
+          </p>
+
+          <h1 style={styles.title}>{tour.title}</h1>
+
+          <h3 style={styles.subtitle}>{tour.subtitle}</h3>
+
+          <p style={styles.description}>{tour.description}</p>
         </section>
 
-        <section style={{ marginTop: "40px" }}>
-          <h2>Tour Highlights</h2>
-          <ul>
-            {tour.highlights.map((item, index) => (
-              <li key={index} style={{ padding: "8px 0" }}>{item}</li>
+        {/* ITINERARY */}
+        <section style={styles.section}>
+          <h2 style={styles.sectionTitle}>Tour Itinerary</h2>
+
+          <div style={styles.timeline}>
+            {tour.itinerary.map((item, index) => (
+              <div key={index} style={styles.day}>
+                <div style={styles.dayNumber}>{index + 1}</div>
+
+                <div style={styles.dayContent}>
+                  <span style={styles.dayTime}>{item.time}</span>
+                  <h3 style={styles.dayTitle}>{item.title}</h3>
+                  <p style={styles.dayDescription}>
+                    {item.description}
+                  </p>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px", marginTop: "35px" }}>
-          <section style={{ background: "white", padding: "22px", borderRadius: "10px" }}>
-            <h2>What's Included</h2>
-            <ul>
-              {tour.included.map((item, index) => (
-                <li key={index} style={{ padding: "7px 0" }}>{item}</li>
-              ))}
-            </ul>
-          </section>
+        {/* HIGHLIGHTS */}
+        <section style={styles.section}>
+          <h2 style={styles.sectionTitle}>Tour Highlights</h2>
 
-          <section style={{ background: "white", padding: "22px", borderRadius: "10px" }}>
-            <h2>What's Not Included</h2>
-            <ul>
-              {tour.excluded.map((item, index) => (
-                <li key={index} style={{ padding: "7px 0" }}>{item}</li>
-              ))}
-            </ul>
-          </section>
-        </div>
+          <div style={styles.highlights}>
+            {tour.highlights.map((item, index) => (
+              <div key={index} style={styles.highlight}>
+                <span style={styles.check}>✓</span>
+                {item}
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <section style={{ background: "white", padding: "25px", borderRadius: "10px", marginTop: "35px", textAlign: "center" }}>
-          <h2>Price</h2>
-          <h3 style={{ color: "#b9955b" }}>{tour.price}</h3>
+        {/* INCLUDED / NOT INCLUDED */}
+        <section style={styles.includedSection}>
+          <h2 style={styles.sectionTitle}>
+            What is and isn't Included?
+          </h2>
+
+          <div style={styles.tabs}>
+            <button
+              onClick={() => setActiveTab("included")}
+              style={{
+                ...styles.tab,
+                ...(activeTab === "included" ? styles.activeTab : {}),
+              }}
+            >
+              ✓ Included
+            </button>
+
+            <button
+              onClick={() => setActiveTab("excluded")}
+              style={{
+                ...styles.tab,
+                ...(activeTab === "excluded" ? styles.activeTab : {}),
+              }}
+            >
+              ✕ Not included
+            </button>
+          </div>
+
+          <div style={styles.tabContent}>
+            {activeTab === "included" ? (
+              <>
+                {tour.included.map((item, index) => (
+                  <div key={index} style={styles.listItem}>
+                    <span style={styles.greenIcon}>✓</span>
+                    {item}
+                  </div>
+                ))}
+              </>
+            ) : (
+              <>
+                {tour.excluded.map((item, index) => (
+                  <div key={index} style={styles.listItem}>
+                    <span style={styles.redIcon}>×</span>
+                    {item}
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* PRICE AND BOOKING */}
+        <section style={styles.booking}>
+          <div>
+            <span style={styles.priceLabel}>Tour Price</span>
+            <h2 style={styles.price}>{tour.price}</h2>
+            <p style={styles.priceNote}>
+              Contact us for availability and a personalized offer.
+            </p>
+          </div>
+
           <a
             href={`https://wa.me/212673785934?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: "inline-block", background: "#20a65a", color: "white", padding: "15px 25px", borderRadius: "6px", textDecoration: "none", marginTop: "15px", fontWeight: "bold" }}
+            style={styles.bookButton}
           >
-            Book This Tour on WhatsApp
+            Book This Tour on WhatsApp →
           </a>
         </section>
+
       </div>
     </main>
   );
 }
+
+const styles: { [key: string]: React.CSSProperties } = {
+  main: {
+    background: "#ffffff",
+    color: "#263b30",
+    minHeight: "100vh",
+    fontFamily: "Arial, sans-serif",
+  },
+
+  container: {
+    maxWidth: "1180px",
+    margin: "auto",
+    padding: "30px 20px 70px",
+  },
+
+  back: {
+    color: "#526b5b",
+    textDecoration: "none",
+    fontSize: "14px",
+    display: "inline-block",
+    marginBottom: "25px",
+  },
+
+  gallery: {
+    display: "grid",
+    gridTemplateColumns: "2fr 1fr",
+    gap: "10px",
+    height: "430px",
+    overflow: "hidden",
+    borderRadius: "14px",
+  },
+
+  mainPhoto: {
+    position: "relative",
+    minWidth: 0,
+    height: "100%",
+  },
+
+  mainImage: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    cursor: "pointer",
+  },
+
+  sidePhotos: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gridTemplateRows: "1fr 1fr",
+    gap: "10px",
+    minWidth: 0,
+  },
+
+  smallImage: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    cursor: "pointer",
+    minHeight: 0,
+  },
+
+  photoPlaceholder: {
+    gridColumn: "1 / 3",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    background: "#f1f3ef",
+    color: "#66766a",
+    fontSize: "14px",
+  },
+
+  viewPhotos: {
+    position: "absolute",
+    bottom: "18px",
+    right: "18px",
+    padding: "11px 17px",
+    background: "white",
+    color: "#263b30",
+    border: "none",
+    borderRadius: "7px",
+    cursor: "pointer",
+    fontWeight: "bold",
+  },
+
+  lightbox: {
+    position: "fixed",
+    inset: 0,
+    zIndex: 1000,
+    background: "rgba(0,0,0,0.94)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "25px",
+  },
+
+  lightboxImage: {
+    maxWidth: "95%",
+    maxHeight: "85vh",
+    objectFit: "contain",
+  },
+
+  closeButton: {
+    position: "absolute",
+    top: "20px",
+    right: "25px",
+    background: "transparent",
+    color: "white",
+    border: "none",
+    fontSize: "42px",
+    cursor: "pointer",
+  },
+
+  intro: {
+    maxWidth: "850px",
+    marginTop: "35px",
+  },
+
+  meta: {
+    color: "#ad8951",
+    fontWeight: "bold",
+    fontSize: "14px",
+  },
+
+  title: {
+    fontFamily: "Georgia, serif",
+    fontSize: "clamp(30px, 5vw, 46px)",
+    lineHeight: 1.2,
+    margin: "12px 0",
+  },
+
+  subtitle: {
+    fontWeight: 400,
+    color: "#718174",
+    fontSize: "19px",
+  },
+
+  description: {
+    color: "#666f68",
+    lineHeight: 1.9,
+    fontSize: "16px",
+    marginTop: "20px",
+  },
+
+  section: {
+    marginTop: "55px",
+  },
+
+  sectionTitle: {
+    fontFamily: "Georgia, serif",
+    fontSize: "29px",
+    marginBottom: "25px",
+    color: "#263b30",
+  },
+
+  timeline: {
+    display: "grid",
+    gap: "15px",
+  },
+
+  day: {
+    display: "flex",
+    gap: "18px",
+    background: "#f8f9f6",
+    padding: "22px",
+    borderRadius: "10px",
+  },
+
+  dayNumber: {
+    minWidth: "38px",
+    height: "38px",
+    borderRadius: "50%",
+    background: "#e8eee7",
+    color: "#45634d",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontWeight: "bold",
+  },
+
+  dayContent: {
+    flex: 1,
+  },
+
+  dayTime: {
+    color: "#b18b4e",
+    fontSize: "13px",
+    fontWeight: "bold",
+  },
+
+  dayTitle: {
+    fontSize: "19px",
+    margin: "8px 0",
+  },
+
+  dayDescription: {
+    color: "#68736b",
+    lineHeight: 1.7,
+    margin: 0,
+  },
+
+  highlights: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+    gap: "14px",
+  },
+
+  highlight: {
+    padding: "17px",
+    background: "#f8f9f6",
+    borderRadius: "9px",
+    display: "flex",
+    gap: "12px",
+    alignItems: "center",
+  },
+
+  check: {
+    color: "#38834e",
+    fontWeight: "bold",
+  },
+
+  includedSection: {
+    marginTop: "55px",
+    background: "#f8f9f6",
+    padding: "30px",
+    borderRadius: "12px",
+  },
+
+  tabs: {
+    display: "flex",
+    gap: "12px",
+    borderBottom: "1px solid #dce2dc",
+  },
+
+  tab: {
+    padding: "14px 22px",
+    background: "transparent",
+    border: "none",
+    borderBottom: "3px solid transparent",
+    color: "#66736a",
+    fontSize: "15px",
+    fontWeight: "bold",
+    cursor: "pointer",
+  },
+
+  activeTab: {
+    color: "#2e7042",
+    borderBottom: "3px solid #2e7042",
+  },
+
+  tabContent: {
+    padding: "24px 5px 5px",
+    display: "grid",
+    gap: "17px",
+  },
+
+  listItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: "13px",
+    fontSize: "15px",
+    color: "#4f5e53",
+  },
+
+  greenIcon: {
+    color: "#29934b",
+    fontWeight: "bold",
+    fontSize: "19px",
+  },
+
+  redIcon: {
+    color: "#c35b51",
+    fontWeight: "bold",
+    fontSize: "22px",
+  },
+
+  booking: {
+    marginTop: "45px",
+    padding: "30px",
+    background: "#f5f4ed",
+    borderRadius: "12px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "20px",
+    flexWrap: "wrap",
+  },
+
+  priceLabel: {
+    color: "#718174",
+    fontSize: "14px",
+  },
+
+  price: {
+    color: "#ad8951",
+    fontSize: "30px",
+    margin: "7px 0",
+  },
+
+  priceNote: {
+    color: "#777",
+    fontSize: "13px",
+  },
+
+  bookButton: {
+    background: "#21864b",
+    color: "white",
+    padding: "16px 24px",
+    borderRadius: "7px",
+    textDecoration: "none",
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+};
