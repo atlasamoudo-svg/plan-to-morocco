@@ -43,7 +43,7 @@ export default function AtlasTourDetails() {
               style={styles.viewPhotos}
               onClick={() => setSelectedImage(photos[0])}
             >
-              <span>▦</span> View all photos
+              ▦ View photos
             </button>
           </div>
 
@@ -89,7 +89,7 @@ export default function AtlasTourDetails() {
         {/* TOUR INTRODUCTION */}
         <section style={styles.intro}>
           <p style={styles.meta}>
-            {tour.duration} <span>·</span> {tour.location}
+            {tour.duration} · {tour.location}
           </p>
 
           <h1 style={styles.title}>{tour.title}</h1>
@@ -163,46 +163,62 @@ export default function AtlasTourDetails() {
           </div>
 
           <div style={styles.tabContent}>
-            {activeTab === "included" ? (
-              <>
-                {tour.included.map((item, index) => (
+            {activeTab === "included"
+              ? tour.included.map((item, index) => (
                   <div key={index} style={styles.listItem}>
                     <span style={styles.greenIcon}>✓</span>
                     {item}
                   </div>
-                ))}
-              </>
-            ) : (
-              <>
-                {tour.excluded.map((item, index) => (
+                ))
+              : tour.excluded.map((item, index) => (
                   <div key={index} style={styles.listItem}>
                     <span style={styles.redIcon}>×</span>
                     {item}
                   </div>
                 ))}
-              </>
-            )}
           </div>
         </section>
 
-        {/* PRICE AND BOOKING */}
-        <section style={styles.booking}>
-          <div>
-            <span style={styles.priceLabel}>Tour Price</span>
-            <h2 style={styles.price}>{tour.price}</h2>
-            <p style={styles.priceNote}>
-              Contact us for availability and a personalized offer.
-            </p>
+        {/* GROUP PRICING */}
+        <section style={styles.bookingSection}>
+          <h2 style={styles.sectionTitle}>Group Pricing</h2>
+          <p style={styles.priceLabel}>Price per person</p>
+
+          <div style={styles.pricingGrid}>
+            {[
+              { people: "2–4 people", price: "€140" },
+              { people: "5–8 people", price: "€135" },
+              { people: "9–12 people", price: "€120" },
+            ].map((item) => (
+              <div key={item.people} style={styles.priceCard}>
+                <strong>{item.people}</strong>
+                <h3 style={styles.price}>{item.price}</h3>
+                <span style={styles.perPerson}>per person</span>
+              </div>
+            ))}
           </div>
 
-          <a
-            href={`https://wa.me/212673785934?text=${whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={styles.bookButton}
-          >
-            Book This Tour on WhatsApp →
-          </a>
+          {/* BOOKING */}
+          <div style={styles.booking}>
+            <div>
+              <span style={styles.priceLabel}>Starting from</span>
+              <h2 style={styles.bookingPrice}>
+                €120 <span>per person</span>
+              </h2>
+              <p style={styles.priceNote}>
+                Book Now / Pay Later
+              </p>
+            </div>
+
+            <a
+              href={`https://wa.me/212673785934?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={styles.bookButton}
+            >
+              Book Now / Pay Later →
+            </a>
+          </div>
         </section>
 
       </div>
@@ -484,16 +500,25 @@ const styles: { [key: string]: React.CSSProperties } = {
     fontSize: "22px",
   },
 
-  booking: {
-    marginTop: "45px",
+  bookingSection: {
+    marginTop: "55px",
     padding: "30px",
-    background: "#f5f4ed",
+    background: "#f8f9f6",
     borderRadius: "12px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "20px",
-    flexWrap: "wrap",
+  },
+
+  pricingGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+    gap: "15px",
+  },
+
+  priceCard: {
+    background: "white",
+    padding: "22px 15px",
+    borderRadius: "10px",
+    textAlign: "center",
+    border: "1px solid #e5e9e3",
   },
 
   priceLabel: {
@@ -503,13 +528,37 @@ const styles: { [key: string]: React.CSSProperties } = {
 
   price: {
     color: "#ad8951",
+    fontSize: "28px",
+    margin: "10px 0",
+  },
+
+  perPerson: {
+    color: "#718174",
+    fontSize: "13px",
+  },
+
+  booking: {
+    marginTop: "25px",
+    padding: "25px",
+    background: "#ffffff",
+    borderRadius: "10px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "20px",
+    flexWrap: "wrap",
+  },
+
+  bookingPrice: {
+    color: "#263b30",
     fontSize: "30px",
-    margin: "7px 0",
+    margin: "8px 0",
   },
 
   priceNote: {
-    color: "#777",
-    fontSize: "13px",
+    color: "#29934b",
+    fontWeight: "bold",
+    fontSize: "14px",
   },
 
   bookButton: {
